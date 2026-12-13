@@ -1,0 +1,151 @@
+{
+  "briefing_date": "December 13, 2026",
+  "generated_at_ist": "2026-12-13 11:00 AM IST",
+  "edition_label": "DEC 13, 2026 EDITION",
+  "items": [
+    {
+      "id": "def-iitk-hub",
+      "sector": "Defense",
+      "company": "Ministry of Defence / IIT Kanpur / Army Design Bureau",
+      "title": "National Military Drone Technology Hub",
+      "date": "Dec 13, 2026",
+      "is_latest": true,
+      "status": "Inaugurated",
+      "schematic": "drone",
+      "summary": "India's first National Military Drone Technology Hub launched at IIT Kanpur with an initial ₹500 crore outlay, consolidating military UAV and counter-drone R&D, testing, certification, and UP Defence Industrial Corridor integration.",
+      "specs": [
+        "Outlay: ₹500 Cr initial MoD funding; Section-8 entity",
+        "Nodal Agency: Army Design Bureau (ADB)",
+        "Scope: Surveillance, loitering munitions, C-UAS, autonomous AI flight"
+      ],
+      "source_title": "Ministry of Defence / PIB",
+      "source_url": "https://pib.gov.in"
+    },
+    {
+      "id": "def-sher-ak203",
+      "sector": "Defense",
+      "company": "Indo-Russian Rifles Pvt. Ltd. (IRRPL), Amethi",
+      "title": "100% Indigenous AK-203 'SHER' Assault Rifle",
+      "date": "Dec 12, 2026",
+      "is_latest": true,
+      "status": "Handed Over",
+      "schematic": "rifle",
+      "summary": "IRRPL handed over 'SHER', the first AK-203 7.62x39mm assault rifle manufactured with 100% domestic Indian content after passing 76 technical trials and 15,000-round endurance testing.",
+      "specs": [
+        "Indigenization: 100% domestic content (up from ~5% at start)",
+        "Validation: 76 prescribed technical tests + 15,000-round life-cycle",
+        "Caliber: 7.62x39mm rotary-bolt platform"
+      ],
+      "source_title": "MoD / IRRPL",
+      "source_url": "https://pib.gov.in"
+    },
+    {
+      "id": "mfg-midwest-ndfeb",
+      "sector": "Manufacturing",
+      "company": "Midwest Energy / Ministry of Mines (Hyderabad)",
+      "title": "Indigenous Rare-Earth Permanent Magnet (NdFeB) Plant",
+      "date": "Dec 14, 2026",
+      "is_latest": true,
+      "status": "Production Start",
+      "schematic": "magnet",
+      "summary": "India's first domestic-technology sintered NdFeB permanent magnet plant opens at Bolarum near Hyderabad, supplying EV traction motors, wind turbines, electronics, and defense actuators.",
+      "specs": [
+        "Capex & Capacity: ₹250 Cr; 500 TPA initial (1,200 TPA allocated)",
+        "Feedstock: Rare-earth oxides sourced via IREL",
+        "End-Use: EV motors, wind generators, aerospace & defense"
+      ],
+      "source_title": "Ministry of Mines",
+      "source_url": "https://mines.gov.in"
+    },
+    {
+      "id": "tch-cf1-silicon",
+      "sector": "Tech",
+      "company": "Path in AI Technologies",
+      "title": "Clean Future CF-1 Physical AI Silicon Architecture",
+      "date": "Dec 12, 2026",
+      "is_latest": true,
+      "status": "Pre-Silicon Validation",
+      "schematic": "chip",
+      "summary": "Edge physical-AI processor architecture fusing camera, radar, and IMU sensor streams on-chip with a deterministic scheduler and transformer engine for robotics and autonomous drones.",
+      "specs": [
+        "Sensor Fusion: Native Camera + Radar + IMU on-chip ingress",
+        "Compute: Dedicated transformer engine + deterministic scheduler",
+        "Stage: Pre-silicon virtual prototype via Arm Flexible Access"
+      ],
+      "source_title": "Industry Coverage",
+      "source_url": "https://aistudio.google.com"
+    },
+    {
+      "id": "agr-niqo-sense",
+      "sector": "Agri",
+      "company": "Niqo Robotics (Bengaluru)",
+      "title": "Niqo Sense Edge-AI Spot Spraying & Weeding Robotics",
+      "date": "Dec 2026",
+      "is_latest": false,
+      "status": "Commercial Field Rollout",
+      "schematic": "agri",
+      "summary": "Real-time edge-AI computer vision with twin-nozzle dual-tank actuation that distinguishes crops from weeds at plant level without cloud connectivity, cutting agrochemical usage.",
+      "specs": [
+        "Inference: On-device edge computer vision (zero cloud latency)",
+        "Actuation: Dual-tank / twin-nozzle targeted plant-level spray",
+        "Deployment: Multi-crop autonomous & retrofit tractor sprayers"
+      ],
+      "source_title": "Niqo Robotics",
+      "source_url": "https://niqorobotics.com"
+    },
+    {
+      "id": "rec-angirus-wricks",
+      "sector": "Recycling",
+      "company": "Angirus (Udaipur / Bengaluru)",
+      "title": "Wricks® Recycled-Plastic & Construction-Waste Bricks",
+      "date": "Dec 2026",
+      "is_latest": false,
+      "status": "Bengaluru Expansion",
+      "schematic": "recycle",
+      "summary": "Patented circular masonry blocks engineered from 25% non-recyclable plastic waste and 75% construction & demolition waste, scaling manufacturing footprint into Bengaluru.",
+      "specs": [
+        "Composition: 25% recycled plastic + 75% C&D mineral waste",
+        "Footprint: Expanding from Udaipur to Bengaluru",
+        "Advantage: Lower water absorption & high circular waste diversion"
+      ],
+      "source_title": "Angirus Circular Materials",
+      "source_url": "https://angirusind.com"
+    },
+    {
+      "id": "aer-skyroot-vikram1",
+      "sector": "Aerospace",
+      "company": "Skyroot Aerospace (Hyderabad)",
+      "title": "Vikram-1 All-Carbon Orbital Small-Lift Launch Vehicle",
+      "date": "2026 Operational",
+      "is_latest": false,
+      "status": "Orbital Flight Proven",
+      "schematic": "rocket",
+      "summary": "Four-stage orbital rocket featuring all-carbon-composite airframe, 3D-printed liquid upper-stage thrusters, and 350 kg LEO payload capacity following its maiden Mission Aagaman orbital flight.",
+      "specs": [
+        "Payload: 350 kg to Low Earth Orbit / 260 kg to SSPO",
+        "Stages: 3 solid-propellant stages + Raman liquid orbital stage",
+        "Roadmap: Commercial follow-on manifests + Vikram-II cryogenic"
+      ],
+      "source_title": "Skyroot Aerospace",
+      "source_url": "https://skyroot.in"
+    },
+    {
+      "id": "uav-zen-vyomrak",
+      "sector": "Drones",
+      "company": "Zen Technologies (Hyderabad)",
+      "title": "VYOMRAK Autonomous Counter-Drone Interceptor",
+      "date": "Dec 2026",
+      "is_latest": true,
+      "status": "Unveiled at Raksha Expo",
+      "schematic": "drone",
+      "summary": "2.7 kg carbon-fiber autonomous quad-rotor interceptor engineered to pursue and neutralize hostile drones or swarms in GPS-denied airspace at speeds up to 40 m/s.",
+      "specs": [
+        "Airframe & Speed: 2.7 kg carbon-fiber; 40 m/s (144 km/h) top speed",
+        "Navigation: AI optical tracking + GPS-denied guidance",
+        "Range & Endurance: 6 km telemetry link; >10 min sprint endurance"
+      ],
+      "source_title": "Zen Technologies",
+      "source_url": "https://zentechnologies.com"
+    }
+  ]
+}
