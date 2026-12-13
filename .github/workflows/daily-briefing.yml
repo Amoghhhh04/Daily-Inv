@@ -2,7 +2,7 @@ name: Daily India Deep-Tech Briefing
 
 on:
   schedule:
-    - cron: '15 5 * * *' # 05:15 UTC = 10:45 AM IST daily
+    - cron: '*/30 * * * *' # 05:15 UTC = 10:45 AM IST daily
   workflow_dispatch:       # Manual trigger button in GitHub Actions tab
 
 permissions:
