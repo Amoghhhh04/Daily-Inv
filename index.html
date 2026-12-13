@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily-Inv · Indian Deep-Tech &amp; Industrial Briefing</title>
+  <title>Daily-Inv · Monumental Indian Deep-Tech &amp; Industrial Index</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-ground: #070a12;
-      --bg-card: #0d1322;
-      --bg-soft: #05080f;
-      --bg-archive: #090e1a;
-      --ink-primary: #f0f5ff;
-      --ink-secondary: #9fb0cc;
-      --ink-muted: #647696;
-      --line-subtle: #1a243b;
-      --line-hover: #2c3f66;
-      --accent-blue: #4f86ff;
-      --accent-pill: #3b76f6;
+      --bg-ground: #0b0a09;
+      --bg-stage: #120f0d;
+      --bg-card: #171310;
+      --bg-recess: #080706;
+      --ink-primary: #f3ede6;
+      --ink-secondary: #b5a99c;
+      --ink-muted: #786d62;
+      --line-subtle: #29221c;
+      --line-hover: #4a3d31;
+      --accent-amber: #e5a95c;
+      --accent-copper: #c87d4b;
     }
 
     html {
@@ -28,13 +28,19 @@
     }
 
     body {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-ground);
       color: var(--ink-primary);
+      overflow-x: hidden;
     }
 
-    .font-heading {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    .font-monumental {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       letter-spacing: -0.03em;
     }
 
@@ -43,37 +49,35 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .editorial-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--line-hover);
-      color: var(--ink-primary);
-      padding-bottom: 5px;
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-    .editorial-link:hover {
-      color: var(--accent-blue);
-      border-color: var(--accent-blue);
+    .vignette-overlay {
+      background:
+        radial-gradient(circle at 68% 46%, rgba(229, 169, 92, 0.11) 0%, rgba(11, 10, 9, 0.25) 42%, rgba(11, 10, 9, 0.92) 100%),
+        linear-gradient(90deg, rgba(11, 10, 9, 0.88) 0%, rgba(11, 10, 9, 0.35) 48%, rgba(11, 10, 9, 0.72) 100%);
     }
 
-    .landscape-card {
+    .dossier-card {
       background-color: var(--bg-card);
       border: 1px solid var(--line-subtle);
-      border-radius: 12px;
+      border-radius: 10px;
       transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .landscape-card:hover {
+    .dossier-card:hover {
       border-color: var(--line-hover);
       transform: translateY(-2px);
-      box-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 48px -26px rgba(0, 0, 0, 0.9);
+    }
+
+    .chapter-rail {
+      scrollbar-width: none;
+    }
+    .chapter-rail::-webkit-scrollbar {
+      display: none;
     }
 
     .archive-track {
       display: flex;
       width: max-content;
-      animation: archiveScroll 40s linear infinite;
+      animation: archiveScroll 42s linear infinite;
     }
     .archive-marquee:hover .archive-track {
       animation-play-state: paused;
@@ -88,139 +92,146 @@
     }
   </style>
 </head>
-<body class="min-h-screen w-full flex flex-col antialiased selection:bg-[#3b76f6] selection:text-white">
+<body class="min-h-screen w-full flex flex-col antialiased selection:bg-[#e5a95c] selection:text-[#0b0a09]">
 
-  <!-- FULL-BLEED TOP HEADER BAR -->
-  <header class="sticky top-0 z-40 w-full bg-[#070a12]/92 backdrop-blur-md border-b border-[var(--line-subtle)]">
+  <!-- TOP NAVIGATION BAR (NO 11 AM DIGEST) -->
+  <header class="sticky top-0 z-40 w-full bg-[#0b0a09]/85 backdrop-blur-md border-b border-[var(--line-subtle)]">
     <div class="w-full px-6 sm:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-6">
       <div class="flex items-center gap-8">
-        <a href="#" class="font-heading text-lg sm:text-xl font-bold tracking-tight text-[var(--accent-blue)]">
-          Daily-Inv
+        <a href="#stage" class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[var(--ink-primary)]">
+          Daily<span class="text-[var(--accent-amber)]">/</span>Inv
         </a>
 
-        <nav class="hidden md:flex items-center gap-8 text-xs sm:text-sm text-[var(--ink-primary)]">
-          <a href="#briefing" class="hover:text-[var(--accent-blue)] transition">briefing</a>
-          <a href="#archives" class="hover:text-[var(--accent-blue)] transition">archives</a>
-          <a href="#sectors" class="hover:text-[var(--accent-blue)] transition">sectors</a>
-          <a href="#faq" class="hover:text-[var(--accent-blue)] transition">faq</a>
+        <nav class="hidden md:flex items-center gap-7 font-mono-label text-xs text-[var(--ink-secondary)]">
+          <a href="#stage" class="hover:text-[var(--accent-amber)] transition">00 · monolith</a>
+          <a href="#briefing" class="hover:text-[var(--accent-amber)] transition">01 · chambers</a>
+          <a href="#archives" class="hover:text-[var(--accent-amber)] transition">02 · chronicle</a>
+          <a href="#sectors" class="hover:text-[var(--accent-amber)] transition">03 · domains</a>
+          <a href="#faq" class="hover:text-[var(--accent-amber)] transition">04 · notes</a>
         </nav>
       </div>
 
-      <div class="flex items-center gap-3 text-xs sm:text-sm">
-        <span id="headerClock" class="hidden xl:inline font-mono-label text-xs text-[var(--ink-muted)] mr-2">--:--:-- ist</span>
+      <div class="flex items-center gap-2.5 text-xs">
+        <span id="headerClock" class="hidden xl:inline font-mono-label text-[var(--ink-muted)] mr-2">--:--:-- ist</span>
 
         <button
           onclick="toggleWatchlistOnly()"
           id="watchlistBtn"
-          class="hidden sm:inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition px-3.5 py-1.5 rounded-md border border-[var(--line-subtle)] bg-[var(--bg-card)]"
+          class="hidden sm:inline-flex items-center gap-1.5 font-mono-label text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition px-3.5 py-1.5 rounded-md border border-[var(--line-subtle)] bg-[var(--bg-card)]"
         >
           <span>saved</span>
-          <span id="watchlistCount" class="font-mono-label text-xs text-[var(--accent-blue)] font-medium">0</span>
+          <span id="watchlistCount" class="text-[var(--accent-amber)] font-medium">0</span>
         </button>
 
         <button
           onclick="openSectorModal()"
-          class="text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition px-3.5 py-1.5 rounded-md border border-[var(--line-subtle)] bg-[var(--bg-card)]"
+          class="font-mono-label text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition px-3.5 py-1.5 rounded-md border border-[var(--line-subtle)] bg-[var(--bg-card)]"
         >
           sectors
-        </button>
-
-        <button
-          onclick="openDigestModal()"
-          class="px-4 py-1.5 sm:py-2 rounded-md bg-[var(--accent-pill)] text-white font-semibold hover:opacity-90 transition"
-        >
-          11:00 AM digest
         </button>
       </div>
     </div>
   </header>
 
   <main class="flex-1 w-full">
-    <!-- FULL-WIDTH LANDSCAPE HERO -->
-    <section class="w-full px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 pb-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div class="lg:col-span-8">
-          <h1 class="font-heading text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.03] text-[var(--ink-primary)]">
-            Indian deep-tech briefings, <span class="text-[var(--accent-blue)]">daily.</span>
-          </h1>
+    <!-- LARGER-THAN-LIFE ROBOT LANDING STAGE -->
+    <section id="stage" class="relative w-full min-h-[86vh] lg:min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-[var(--line-subtle)] bg-[var(--bg-stage)]">
+      <!-- Real-Time 3D Projected Monumental Robot Render Canvas -->
+      <canvas id="robotCanvas" class="absolute inset-0 w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+      <div class="vignette-overlay absolute inset-0 pointer-events-none"></div>
+
+      <!-- Top Stage Metadata Strip -->
+      <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 pt-6 flex flex-wrap items-center justify-between gap-4 font-mono-label text-[11px] text-[var(--ink-secondary)] pointer-events-none">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-2 h-2 rounded-full bg-[var(--accent-amber)]"></span>
+          <span>COLOSSUS-IV // AUTONOMOUS INDUSTRIAL CONSTRUCT</span>
         </div>
-        <div class="lg:col-span-4 lg:pb-2">
-          <p class="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
-            Tracked systems, defense &amp; industrial milestones, and verified technical specifications across India’s core engineering sectors.
-          </p>
+        <div class="flex items-center gap-4 pointer-events-auto">
+          <div class="inline-flex rounded-md border border-[var(--line-subtle)] bg-[#0b0a09]/80 p-0.5">
+            <button id="modeSolidBtn" onclick="setRobotMode('solid')" class="px-2.5 py-1 rounded text-[11px] bg-[var(--accent-amber)] text-[#0b0a09] font-semibold transition">armor</button>
+            <button id="modeWireBtn" onclick="setRobotMode('wire')" class="px-2.5 py-1 rounded text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition">cad wire</button>
+            <button id="modeScanBtn" onclick="setRobotMode('scan')" class="px-2.5 py-1 rounded text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition">optics</button>
+          </div>
         </div>
       </div>
 
-      <div class="mt-10 pt-5 border-t border-[var(--line-subtle)] flex flex-wrap items-center justify-between gap-4 font-mono-label text-xs text-[var(--ink-muted)]">
-        <div class="flex flex-wrap items-center gap-4">
-          <span>bengaluru &amp; pan-india index</span>
-          <span class="text-[var(--accent-blue)]">//</span>
-          <a href="#briefing" class="hover:text-[var(--ink-primary)] transition">scroll to explore</a>
-        </div>
-        <div class="flex flex-wrap items-center gap-4">
-          <span id="liveEditionBadge" class="text-[var(--accent-blue)]">loading edition...</span>
-          <span>·</span>
-          <span id="liveSystemCount">0 systems</span>
-          <span>·</span>
-          <span id="liveSectorCount">7 sectors</span>
+      <!-- Monumental Foreground Title & Entry Controls -->
+      <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 pb-10 sm:pb-14 pt-20 pointer-events-none">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8">
+            <div class="font-mono-label text-xs text-[var(--accent-amber)] uppercase tracking-widest mb-3">
+              Indian Deep-Tech &amp; Industrial Index · <span id="liveEditionBadge">loading...</span>
+            </div>
+            <h1 class="font-monumental text-6xl sm:text-8xl xl:text-[118px] font-bold leading-[0.9] text-[var(--ink-primary)]">
+              Machines of<br />
+              <span class="italic text-[var(--accent-amber)]">Sovereign Scale</span>
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 space-y-5 pointer-events-auto">
+            <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+              Move cursor or drag across the construct to shift perspective. Below lie tracked defense platforms, rare-earth foundries, edge silicon, orbital launch hardware, and autonomous systems across India.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                href="#briefing"
+                class="px-5 py-2.5 rounded-md bg-[var(--accent-amber)] text-[#0b0a09] font-mono-label text-xs font-semibold hover:opacity-90 transition"
+              >
+                enter chambers ↓
+              </a>
+              <span class="font-mono-label text-xs text-[var(--ink-muted)]">
+                <span id="liveSystemCount">0 systems</span> · <span id="liveSectorCount">7 sectors</span>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FULL-WIDTH STATEMENT BAR -->
-    <section class="w-full px-6 sm:px-10 lg:px-14 py-12 sm:py-16 border-t border-[var(--line-subtle)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-3 font-mono-label text-xs text-[var(--accent-blue)] pt-1">
-          // daily intelligence
-        </div>
-        <div class="lg:col-span-9">
-          <h2 class="font-heading text-2xl sm:text-3xl xl:text-4xl font-semibold leading-[1.22] text-[var(--ink-primary)]">
-            Tracking Indian companies building real hardware, defense platforms, and deep tech—concrete specs, deployment stages, and clean morning signal across a widescreen workspace.
-          </h2>
-        </div>
-      </div>
-    </section>
+    <!-- STICKY CHAPTER INDEX RAIL (holodomorhall-inspired navigation spine) -->
+    <div class="sticky top-16 sm:top-20 z-30 w-full bg-[#0e0c0a]/95 backdrop-blur-md border-b border-[var(--line-subtle)]">
+      <div id="chapterRail" class="chapter-rail w-full px-6 sm:px-10 lg:px-14 h-12 flex items-center gap-6 overflow-x-auto font-mono-label text-xs"></div>
+    </div>
 
-    <!-- FULL-BLEED FEATURED BRIEFING (2-COLUMN LANDSCAPE MATRIX ON DESKTOP) -->
-    <section id="briefing" class="w-full px-6 sm:px-10 lg:px-14 py-14 sm:py-18 border-t border-[var(--line-subtle)]">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+    <!-- WIDESCREEN BRIEFING CHAMBERS -->
+    <section id="briefing" class="w-full px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-[var(--line-subtle)]">
         <div>
-          <div class="font-mono-label text-xs text-[var(--accent-blue)] mb-2">// featured briefing</div>
-          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight">Featured systems</h2>
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">I · ACTIVE EXHIBITION</div>
+          <h2 class="font-monumental text-4xl sm:text-6xl font-bold leading-none text-[var(--ink-primary)]">
+            Tracked Systems &amp; Specs
+          </h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
           <input
             id="searchInput"
             type="text"
-            placeholder="Search company, city, spec..."
-            class="px-4 py-2 text-xs bg-[var(--bg-card)] border border-[var(--line-subtle)] rounded-md text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-blue)] w-60 sm:w-72"
+            placeholder="Filter by system, institute, city, spec..."
+            class="px-4 py-2 text-xs font-mono-label bg-[var(--bg-card)] border border-[var(--line-subtle)] rounded-md text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-amber)] w-64 sm:w-80"
           />
           <button
             id="latestOnlyBtn"
             onclick="toggleLatestOnly()"
-            class="px-4 py-2 text-xs rounded-md border border-[var(--line-subtle)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:border-[var(--line-hover)] transition"
+            class="px-4 py-2 text-xs font-mono-label rounded-md border border-[var(--line-subtle)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:border-[var(--line-hover)] transition"
           >
             latest cycle
           </button>
         </div>
       </div>
 
-      <!-- Full-Width Sector Filter Strip -->
-      <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-2 pb-8 mb-8 border-b border-[var(--line-subtle)]"></div>
-
-      <!-- Widescreen Landscape Showcase Grid (2 full cards side-by-side on large screens, each split horizontally) -->
-      <div id="showcaseList" class="grid grid-cols-1 2xl:grid-cols-2 gap-6"></div>
+      <!-- Full-Width 2-Column Landscape Dossier Grid -->
+      <div id="showcaseList" class="grid grid-cols-1 2xl:grid-cols-2 gap-7"></div>
     </section>
 
-    <!-- FULL-BLEED ROTATING ARCHIVES WHEEL -->
-    <section id="archives" class="w-full py-14 sm:py-18 border-t border-[var(--line-subtle)] bg-[var(--bg-archive)] overflow-hidden">
+    <!-- FULL-BLEED CHRONICLE STRIP -->
+    <section id="archives" class="w-full py-16 sm:py-20 border-t border-[var(--line-subtle)] bg-[var(--bg-recess)] overflow-hidden">
       <div class="w-full px-6 sm:px-10 lg:px-14 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <div class="font-mono-label text-xs text-[var(--accent-blue)] mb-2">// archives</div>
-          <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight">Rolling index strip</h2>
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">II · CONTINUOUS CHRONICLE</div>
+          <h2 class="font-monumental text-4xl sm:text-5xl font-bold leading-none">Index Roll</h2>
         </div>
-        <span class="font-mono-label text-xs text-[var(--ink-muted)]">hover to pause · click any item to inspect</span>
+        <span class="font-mono-label text-xs text-[var(--ink-muted)]">hover to halt · click to inspect</span>
       </div>
 
       <div class="archive-marquee w-full">
@@ -228,124 +239,82 @@
       </div>
     </section>
 
-    <!-- FULL-WIDTH SECTORS & SCOPE (4-COLUMN LANDSCAPE GRID) -->
+    <!-- WIDESCREEN DOMAINS MATRIX -->
     <section id="sectors" class="w-full px-6 sm:px-10 lg:px-14 py-16 sm:py-20 border-t border-[var(--line-subtle)]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <div class="font-mono-label text-xs text-[var(--accent-blue)] mb-2">// what is covered</div>
-          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight">Sectors &amp; scope</h2>
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">III · INDUSTRIAL DOMAINS</div>
+          <h2 class="font-monumental text-4xl sm:text-5xl font-bold leading-none">Scope &amp; Sectors</h2>
         </div>
-        <button onclick="openSectorModal()" class="editorial-link font-mono-label text-xs self-start sm:self-auto">
-          <span>configure sectors.json</span>
-          <span>↗</span>
+        <button onclick="openSectorModal()" class="font-mono-label text-xs text-[var(--accent-amber)] hover:underline self-start sm:self-auto">
+          edit sectors.json ↗
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 pt-8 border-t border-[var(--line-subtle)]">
-        <div>
-          <h3 class="font-heading text-xl font-bold mb-3">Defense &amp; Drones</h3>
-          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed mb-4">
-            Indigenous defense platforms, military drone hubs, counter-UAS interceptors, and autonomous flight systems.
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="dossier-card p-6">
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">01 / DEFENSE &amp; UAV</div>
+          <h3 class="font-display text-xl font-bold mb-2.5">Indigenous Platforms</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Military drone hubs, counter-UAS interceptors, small-arms indigenization, and endurance trial milestones.
           </p>
-          <ul class="space-y-1.5 font-mono-label text-xs text-[var(--ink-muted)]">
-            <li>Defense &amp; indigenization</li>
-            <li>Drones &amp; C-UAS</li>
-            <li>Field &amp; endurance trials</li>
-          </ul>
         </div>
 
-        <div>
-          <h3 class="font-heading text-xl font-bold mb-3">Manufacturing &amp; Materials</h3>
-          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed mb-4">
-            Critical-mineral processing, sintered rare-earth magnetics, and domestic industrial production capacity.
+        <div class="dossier-card p-6">
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">02 / MATERIALS &amp; CAPEX</div>
+          <h3 class="font-display text-xl font-bold mb-2.5">Rare-Earth &amp; Foundries</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Sintered NdFeB permanent magnet plants, critical-mineral refining, and domestic manufacturing scale-ups.
           </p>
-          <ul class="space-y-1.5 font-mono-label text-xs text-[var(--ink-muted)]">
-            <li>Manufacturing &amp; capex</li>
-            <li>Rare-earth &amp; magnetics</li>
-            <li>Supply chain scale</li>
-          </ul>
         </div>
 
-        <div>
-          <h3 class="font-heading text-xl font-bold mb-3">Tech &amp; Physical AI</h3>
-          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed mb-4">
-            Edge physical-AI silicon architectures, sensor fusion engines, and deterministic robotics compute.
+        <div class="dossier-card p-6">
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">03 / SILICON &amp; COMPUTE</div>
+          <h3 class="font-display text-xl font-bold mb-2.5">Physical AI Hardware</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Edge AI processor architectures, multi-sensor fusion pipelines, and deterministic autonomy engines.
           </p>
-          <ul class="space-y-1.5 font-mono-label text-xs text-[var(--ink-muted)]">
-            <li>Edge AI silicon</li>
-            <li>Sensor fusion</li>
-            <li>Pre-silicon &amp; tapeout</li>
-          </ul>
         </div>
 
-        <div>
-          <h3 class="font-heading text-xl font-bold mb-3">Aerospace, Agri &amp; Circular</h3>
-          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed mb-4">
-            Private orbital launch vehicles, precision agricultural robotics, and circular waste-to-material engineering.
+        <div class="dossier-card p-6">
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">04 / ORBIT, AGRI &amp; CIRCULAR</div>
+          <h3 class="font-display text-xl font-bold mb-2.5">Launch &amp; Applied Systems</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Orbital small-lift rockets, edge-vision spot sprayers, and circular construction-material plants.
           </p>
-          <ul class="space-y-1.5 font-mono-label text-xs text-[var(--ink-muted)]">
-            <li>Aerospace &amp; launch</li>
-            <li>Agri spot robotics</li>
-            <li>Recycling &amp; circularity</li>
-          </ul>
         </div>
       </div>
     </section>
 
-    <!-- FULL-WIDTH FAQ & CLOSING CTA SPLIT -->
+    <!-- WIDESCREEN NOTES / FAQ -->
     <section id="faq" class="w-full px-6 sm:px-10 lg:px-14 py-16 sm:py-20 border-t border-[var(--line-subtle)]">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
-          <div>
-            <div class="font-mono-label text-xs text-[var(--accent-blue)] mb-2">// faq &amp; dispatch</div>
-            <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight">Workflow &amp; morning bulletin</h2>
-            <p class="text-sm text-[var(--ink-secondary)] mt-3 leading-relaxed max-w-md">
-              Automated daily ingestion at 10:45 AM IST ahead of the 11:00 AM briefing window, with 60-second live polling in your browser.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-[var(--bg-card)] border border-[var(--line-subtle)] space-y-4">
-            <div class="font-mono-label text-xs text-[var(--ink-muted)]">
-              <span id="ctaEditionText">daily indian deep-tech index</span> // 11:00 am ist
-            </div>
-            <div class="font-heading text-xl font-bold">Need today’s full briefing in plain text?</div>
-            <button
-              onclick="openDigestModal()"
-              class="px-5 py-2.5 rounded-md bg-[var(--accent-pill)] text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition"
-            >
-              Open 11:00 AM digest ↗
-            </button>
-          </div>
+        <div class="lg:col-span-4">
+          <div class="font-mono-label text-xs text-[var(--accent-amber)] mb-2">IV · ARCHITECTURE NOTES</div>
+          <h2 class="font-monumental text-4xl sm:text-5xl font-bold leading-none">How It Runs</h2>
+          <p class="text-sm text-[var(--ink-secondary)] mt-4 leading-relaxed">
+            Static GitHub Pages frontend paired with <code>data.json</code> and <code>sectors.json</code> for zero-backend updates.
+          </p>
         </div>
 
-        <div class="lg:col-span-7 divide-y divide-[var(--line-subtle)] border-t border-b border-[var(--line-subtle)]">
+        <div class="lg:col-span-8 divide-y divide-[var(--line-subtle)] border-t border-b border-[var(--line-subtle)]">
           <details class="py-5 group" open>
-            <summary class="flex items-center justify-between cursor-pointer font-heading text-base sm:text-lg font-semibold list-none">
-              <span>When does the briefing update each day?</span>
-              <span class="font-mono-label text-xs text-[var(--accent-blue)] group-open:rotate-45 transition-transform">+</span>
+            <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-semibold list-none">
+              <span>How are new entries published to the site?</span>
+              <span class="font-mono-label text-xs text-[var(--accent-amber)] group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
-              The GitHub Actions workflow runs automatically every morning at 05:15 UTC (10:45 AM IST) and commits fresh results to <code>data.json</code> so your site is ready ahead of the 11:00 AM IST briefing window.
+              Updates committed to <code>data.json</code> are fetched automatically on load and polled every 60 seconds without requiring a page rebuild.
             </p>
           </details>
 
           <details class="py-5 group">
-            <summary class="flex items-center justify-between cursor-pointer font-heading text-base sm:text-lg font-semibold list-none">
+            <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-semibold list-none">
               <span>How do I add or remove tracked sectors?</span>
-              <span class="font-mono-label text-xs text-[var(--accent-blue)] group-open:rotate-45 transition-transform">+</span>
+              <span class="font-mono-label text-xs text-[var(--accent-amber)] group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Click <strong>sectors</strong> in the top bar to add or remove sectors and save directly to <code>sectors.json</code> using a fine-grained GitHub token stored only in your browser, or edit <code>sectors.json</code> directly in the repository.
-            </p>
-          </details>
-
-          <details class="py-5 group">
-            <summary class="flex items-center justify-between cursor-pointer font-heading text-base sm:text-lg font-semibold list-none">
-              <span>Can I copy a clean plain-text version of the briefing?</span>
-              <span class="font-mono-label text-xs text-[var(--accent-blue)] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Yes. Click <strong>11:00 AM digest</strong> in the header to open the formatted text bulletin and copy all entries with one click.
+              Open <strong>sectors</strong> in the top bar to manage tracked categories and write directly to <code>sectors.json</code> via the GitHub Contents API.
             </p>
           </details>
         </div>
@@ -354,106 +323,76 @@
   </main>
 
   <!-- FULL-BLEED FOOTER -->
-  <footer class="w-full border-t border-[var(--line-subtle)] bg-[#05080f] py-10 text-xs text-[var(--ink-secondary)]">
-    <div class="w-full px-6 sm:px-10 lg:px-14 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-label">
-        <div>bengaluru, in · <span id="istClock" class="text-[var(--accent-blue)]">--:--:-- (ist)</span></div>
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="#briefing" class="hover:text-[var(--ink-primary)] transition">briefing</a>
-          <a href="#archives" class="hover:text-[var(--ink-primary)] transition">archives</a>
-          <a href="#sectors" class="hover:text-[var(--ink-primary)] transition">sectors</a>
-          <a href="#faq" class="hover:text-[var(--ink-primary)] transition">faq</a>
-        </div>
-      </div>
-
-      <div class="pt-6 border-t border-[var(--line-subtle)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-label text-[11px] text-[var(--ink-muted)]">
-        <div>©2026 Daily-Inv · Amoghhhh04/Daily-Inv</div>
-        <div>github pages + actions + gemini</div>
-      </div>
+  <footer class="w-full border-t border-[var(--line-subtle)] bg-[var(--bg-recess)] py-8 text-xs text-[var(--ink-secondary)]">
+    <div class="w-full px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-label">
+      <div>bengaluru, in · <span id="istClock" class="text-[var(--accent-amber)]">--:--:-- (ist)</span></div>
+      <div>©2026 Daily-Inv · Amoghhhh04/Daily-Inv</div>
     </div>
   </footer>
 
   <!-- DETAIL INSPECTION MODAL -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDetailModal()">
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDetailModal()">
     <div class="bg-[var(--bg-card)] border border-[var(--line-hover)] rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-5">
       <div class="flex items-center justify-between border-b border-[var(--line-subtle)] pb-4">
         <div class="flex items-center gap-2 font-mono-label text-xs text-[var(--ink-muted)]">
-          <span id="modalSectorTag" class="px-2.5 py-0.5 rounded bg-[var(--bg-soft)] text-[var(--accent-blue)] font-medium"></span>
+          <span id="modalSectorTag" class="px-2.5 py-0.5 rounded bg-[var(--bg-recess)] text-[var(--accent-amber)] font-medium"></span>
           <span id="modalDateTag"></span>
         </div>
         <button onclick="closeDetailModal()" class="font-mono-label text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">close ✕</button>
       </div>
 
       <div>
-        <div id="modalCompany" class="font-mono-label text-xs text-[var(--accent-blue)]"></div>
-        <h2 id="modalTitle" class="font-heading text-2xl sm:text-3xl font-bold mt-1"></h2>
+        <div id="modalCompany" class="font-mono-label text-xs text-[var(--accent-amber)]"></div>
+        <h2 id="modalTitle" class="font-monumental text-3xl sm:text-4xl font-bold mt-1"></h2>
       </div>
 
       <p id="modalSummary" class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed"></p>
 
-      <div class="rounded-lg bg-[var(--bg-soft)] border border-[var(--line-subtle)] p-4 space-y-2">
-        <div class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">Key specifications</div>
+      <div class="rounded-lg bg-[var(--bg-recess)] border border-[var(--line-subtle)] p-4 space-y-2">
+        <div class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">Specifications</div>
         <ul id="modalSpecs" class="space-y-1.5 text-xs sm:text-sm text-[var(--ink-primary)]"></ul>
       </div>
 
-      <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <button id="modalSaveBtn" onclick="toggleModalSave()" class="px-4 py-2 rounded-md border border-[var(--line-hover)] hover:bg-[var(--bg-soft)] transition">
-          Save to list
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs font-mono-label">
+        <button id="modalSaveBtn" onclick="toggleModalSave()" class="px-4 py-2 rounded-md border border-[var(--line-hover)] hover:bg-[var(--bg-recess)] transition">
+          save to list
         </button>
-        <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="editorial-link font-medium">
-          <span>visit source</span>
-          <span>↗</span>
+        <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[var(--accent-amber)] hover:underline">
+          source ↗
         </a>
       </div>
     </div>
   </div>
 
-  <!-- DIGEST MODAL -->
-  <div id="digestModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDigestModal()">
-    <div class="bg-[var(--bg-card)] border border-[var(--line-hover)] rounded-xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-[var(--line-subtle)] flex items-center justify-between">
-        <div>
-          <div class="font-mono-label text-[11px] text-[var(--accent-blue)]">// 11:00 am ist digest</div>
-          <h3 class="font-heading text-xl font-bold">Plain-text briefing</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="copyDigestText()" id="copyDigestBtn" class="px-3.5 py-1.5 rounded-md bg-[var(--accent-pill)] text-white text-xs font-semibold">copy text</button>
-          <button onclick="closeDigestModal()" class="font-mono-label text-xs text-[var(--ink-muted)] px-2">✕</button>
-        </div>
-      </div>
-      <pre id="digestContent" class="p-6 text-xs font-mono-label text-[var(--ink-secondary)] whitespace-pre-wrap overflow-y-auto bg-[var(--bg-soft)] flex-1 leading-relaxed"></pre>
-    </div>
-  </div>
-
   <!-- SECTOR MANAGER MODAL -->
-  <div id="sectorModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeSectorModal()">
+  <div id="sectorModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeSectorModal()">
     <div class="bg-[var(--bg-card)] border border-[var(--line-hover)] rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-[var(--line-subtle)] pb-3">
         <div>
-          <div class="font-mono-label text-[11px] text-[var(--accent-blue)]">// sectors.json</div>
-          <h3 class="font-heading text-xl font-bold">Manage tracked sectors</h3>
+          <div class="font-mono-label text-[11px] text-[var(--accent-amber)]">// sectors.json</div>
+          <h3 class="font-display text-xl font-bold">Manage Tracked Sectors</h3>
         </div>
         <button onclick="closeSectorModal()" class="font-mono-label text-xs text-[var(--ink-muted)]">✕</button>
       </div>
 
-      <div class="flex gap-2 text-xs">
-        <input id="newSectorInput" type="text" placeholder="e.g. Semiconductors, Energy" class="flex-1 px-3.5 py-2 rounded-md bg-[var(--bg-soft)] border border-[var(--line-subtle)] text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-blue)]" />
-        <button onclick="addDraftSector()" class="px-4 py-2 rounded-md bg-[var(--accent-pill)] text-white font-semibold">+ add</button>
+      <div class="flex gap-2 text-xs font-mono-label">
+        <input id="newSectorInput" type="text" placeholder="e.g. Semiconductors, Energy" class="flex-1 px-3.5 py-2 rounded-md bg-[var(--bg-recess)] border border-[var(--line-subtle)] text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-amber)]" />
+        <button onclick="addDraftSector()" class="px-4 py-2 rounded-md bg-[var(--accent-amber)] text-[#0b0a09] font-semibold">+ add</button>
       </div>
 
       <div id="draftSectorList" class="divide-y divide-[var(--line-subtle)] border border-[var(--line-subtle)] rounded-lg max-h-44 overflow-y-auto"></div>
 
-      <div class="rounded-lg bg-[var(--bg-soft)] border border-[var(--line-subtle)] p-3.5 space-y-1.5 text-xs">
-        <label class="block font-medium">GitHub Fine-Grained Token (saved locally in browser)</label>
+      <div class="rounded-lg bg-[var(--bg-recess)] border border-[var(--line-subtle)] p-3.5 space-y-1.5 text-xs">
+        <label class="block font-medium">GitHub Fine-Grained Token (local browser storage)</label>
         <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full px-3 py-1.5 rounded bg-[var(--bg-card)] border border-[var(--line-subtle)] text-[var(--ink-primary)] font-mono-label" />
-        <p class="text-[11px] text-[var(--ink-muted)]">Requires <strong>Contents: Read &amp; write</strong> on <code>Amoghhhh04/Daily-Inv</code>.</p>
+        <p class="text-[11px] text-[var(--ink-muted)]">Needs <strong>Contents: Read &amp; write</strong> on <code>Amoghhhh04/Daily-Inv</code>.</p>
       </div>
 
-      <div id="sectorStatusMsg" class="font-mono-label text-xs text-[var(--accent-blue)]"></div>
+      <div id="sectorStatusMsg" class="font-mono-label text-xs text-[var(--accent-amber)]"></div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--line-subtle)] text-xs">
-        <button onclick="saveSectorsToGitHub(false)" class="px-4 py-2 rounded-md bg-[var(--accent-pill)] text-white font-semibold">save to github</button>
-        <button onclick="saveSectorsToGitHub(true)" class="px-4 py-2 rounded-md border border-[var(--line-hover)] hover:bg-[var(--bg-soft)] font-medium">save &amp; run workflow</button>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--line-subtle)] text-xs font-mono-label">
+        <button onclick="saveSectorsToGitHub(false)" class="px-4 py-2 rounded-md bg-[var(--accent-amber)] text-[#0b0a09] font-semibold">save to github</button>
+        <button onclick="saveSectorsToGitHub(true)" class="px-4 py-2 rounded-md border border-[var(--line-hover)] hover:bg-[var(--bg-recess)]">save &amp; run workflow</button>
       </div>
     </div>
   </div>
@@ -474,8 +413,7 @@
 
     const FALLBACK_DATA = {
       briefing_date: "December 13, 2026",
-      generated_at_ist: "2026-12-13 11:00 AM IST",
-      edition_label: "dec 13, 2026 edition",
+      edition_label: "dec 13, 2026",
       items: [
         {
           id: "def-iitk-hub",
@@ -491,7 +429,7 @@
             "Nodal Agency: Army Design Bureau (ADB)",
             "Scope: Surveillance, loitering munitions, C-UAS, autonomous AI flight"
           ],
-          source_title: "PIB / MoD Release",
+          source_title: "PIB / MoD",
           source_url: "https://pib.gov.in"
         },
         {
@@ -542,7 +480,7 @@
             "Compute: Dedicated transformer engine + deterministic scheduler",
             "Stage: Pre-silicon virtual prototype via Arm Flexible Access"
           ],
-          source_title: "Industry Coverage",
+          source_title: "Industry Release",
           source_url: "https://aistudio.google.com"
         },
         {
@@ -576,7 +514,7 @@
             "Footprint: Expanding from Udaipur to Bengaluru",
             "Advantage: Lower water absorption & high circular waste diversion"
           ],
-          source_title: "Angirus Circular Materials",
+          source_title: "Angirus Circular",
           source_url: "https://angirusind.com"
         },
         {
@@ -626,16 +564,218 @@
     let activeModalId = null;
     let watchlist = JSON.parse(localStorage.getItem('daily_inv_watchlist') || '[]');
 
-    function updateISTClock() {
-      const now = new Date();
-      const ist = now.toLocaleTimeString('en-GB', {
-        timeZone: 'Asia/Kolkata',
-        hour12: false
+    /* --- MONUMENTAL 3D ROBOT RENDERER --- */
+    const canvas = document.getElementById('robotCanvas');
+    const ctx = canvas.getContext('2d');
+    let robotMode = 'solid';
+    let targetRotY = -0.35;
+    let targetRotX = 0.08;
+    let curRotY = -0.35;
+    let curRotX = 0.08;
+    let isDragging = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+
+    function setRobotMode(mode) {
+      robotMode = mode;
+      ['solid', 'wire', 'scan'].forEach(m => {
+        const btn = document.getElementById(`mode${m[0].toUpperCase() + m.slice(1)}Btn`);
+        if (!btn) return;
+        const active = m === mode;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded text-[11px] bg-[var(--accent-amber)] text-[#0b0a09] font-semibold transition'
+          : 'px-2.5 py-1 rounded text-[11px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition';
       });
-      const footerClock = document.getElementById('istClock');
-      const headerClock = document.getElementById('headerClock');
-      if (footerClock) footerClock.textContent = `${ist} (ist)`;
-      if (headerClock) headerClock.textContent = `${ist} ist`;
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (isDragging) {
+        targetRotY += (e.clientX - lastPointerX) * 0.008;
+        targetRotX = Math.max(-0.45, Math.min(0.45, targetRotX + (e.clientY - lastPointerY) * 0.006));
+      } else {
+        targetRotY = -0.32 + nx * 0.45;
+        targetRotX = 0.06 + ny * 0.22;
+      }
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+    });
+    canvas.addEventListener('pointerdown', e => { isDragging = true; lastPointerX = e.clientX; lastPointerY = e.clientY; });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    function makeBox(cx, cy, cz, w, h, d, tone = 'hull') {
+      const hw = w / 2, hh = h / 2, hd = d / 2;
+      const pts = [
+        [cx - hw, cy - hh, cz - hd], [cx + hw, cy - hh, cz - hd],
+        [cx + hw, cy + hh, cz - hd], [cx - hw, cy + hh, cz - hd],
+        [cx - hw, cy - hh, cz + hd], [cx + hw, cy - hh, cz + hd],
+        [cx + hw, cy + hh, cz + hd], [cx - hw, cy + hh, cz + hd]
+      ];
+      const faces = [
+        { idx: [4, 5, 6, 7], n: [0, 0, 1] },
+        { idx: [1, 0, 3, 2], n: [0, 0, -1] },
+        { idx: [5, 1, 2, 6], n: [1, 0, 0] },
+        { idx: [0, 4, 7, 3], n: [-1, 0, 0] },
+        { idx: [3, 7, 6, 2], n: [0, 1, 0] },
+        { idx: [0, 1, 5, 4], n: [0, -1, 0] }
+      ];
+      return { pts, faces, tone };
+    }
+
+    function buildConstructParts(t) {
+      const breathe = Math.sin(t * 1.4) * 3.5;
+      const parts = [];
+      // Monumental pedestal & core chassis
+      parts.push(makeBox(0, 145, 0, 230, 22, 190, 'dark'));
+      parts.push(makeBox(0, 75 + breathe * 0.4, 0, 118, 125, 96, 'hull'));
+      // Chest armor plates & reactor core
+      parts.push(makeBox(-34, 88 + breathe * 0.5, 46, 48, 68, 18, 'armor'));
+      parts.push(makeBox(34, 88 + breathe * 0.5, 46, 48, 68, 18, 'armor'));
+      parts.push(makeBox(0, 86 + breathe * 0.5, 50, 24, 24, 14, 'core'));
+      // Neck & angular visor head
+      parts.push(makeBox(0, 16 + breathe * 0.7, 4, 46, 24, 46, 'dark'));
+      parts.push(makeBox(0, -16 + breathe * 0.85, 6, 74, 52, 82, 'armor'));
+      parts.push(makeBox(0, -18 + breathe * 0.85, 48, 62, 13, 10, 'core'));
+      // Antenna spire
+      parts.push(makeBox(26, -64 + breathe * 0.85, -8, 6, 46, 6, 'accent'));
+      // Left & right massive shoulder pauldrons + arms
+      parts.push(makeBox(-92, 14 + breathe * 0.6, 0, 68, 56, 86, 'armor'));
+      parts.push(makeBox(92, 14 + breathe * 0.6, 0, 68, 56, 86, 'armor'));
+      parts.push(makeBox(-98, 72 + breathe * 0.5, 14, 42, 76, 44, 'dark'));
+      parts.push(makeBox(98, 72 + breathe * 0.5, 14, 42, 76, 44, 'dark'));
+      // Heavy legs / pillars
+      parts.push(makeBox(-42, 152, 6, 44, 66, 54, 'dark'));
+      parts.push(makeBox(42, 152, 6, 44, 66, 54, 'dark'));
+      return parts;
+    }
+
+    function rotateVec(x, y, z, rx, ry) {
+      // Y rotation
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      let x1 = x * cy + z * sy;
+      let z1 = -x * sy + z * cy;
+      let y1 = y;
+      // X rotation
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      let y2 = y1 * cx - z1 * sx;
+      let z2 = y1 * sx + z1 * cx;
+      return [x1, y2, z2];
+    }
+
+    function renderRobot(nowMs) {
+      const t = nowMs * 0.001;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      curRotY += (targetRotY - curRotY) * 0.08;
+      curRotX += (targetRotX - curRotX) * 0.08;
+
+      const scale = Math.min(w, h) / 410;
+      const originX = w > 1024 ? w * 0.64 : w * 0.5;
+      const originY = h * 0.52;
+      const fov = 760;
+
+      // Subtle architectural horizon & orbital ring
+      ctx.save();
+      ctx.strokeStyle = 'rgba(229, 169, 92, 0.14)';
+      ctx.lineWidth = 1;
+      for (let r = 1; r <= 3; r++) {
+        ctx.beginPath();
+        ctx.ellipse(originX, originY + 10, r * 115 * scale, r * 38 * scale, -0.14 + Math.sin(t * 0.3) * 0.04, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const parts = buildConstructParts(t);
+      const lightDir = (() => {
+        const lx = 0.65, ly = -0.55, lz = 0.52;
+        const len = Math.hypot(lx, ly, lz);
+        return [lx / len, ly / len, lz / len];
+      })();
+
+      const faceList = [];
+      for (const part of parts) {
+        const transPts = part.pts.map(([px, py, pz]) => {
+          const [rx, ry, rz] = rotateVec(px * scale, py * scale, pz * scale, curRotX, curRotY);
+          const factor = fov / (fov + rz + 260);
+          return {
+            sx: originX + rx * factor,
+            sy: originY + ry * factor,
+            z: rz
+          };
+        });
+
+        for (const f of part.faces) {
+          const [nrx, nry, nrz] = rotateVec(f.n[0], f.n[1], f.n[2], curRotX, curRotY);
+          // Backface cull in solid mode
+          if (robotMode === 'solid' && nrz < -0.12) continue;
+
+          const p0 = transPts[f.idx[0]], p1 = transPts[f.idx[1]], p2 = transPts[f.idx[2]], p3 = transPts[f.idx[3]];
+          const avgZ = (p0.z + p1.z + p2.z + p3.z) / 4;
+          const diff = Math.max(0.14, nrx * lightDir[0] + nry * lightDir[1] + nrz * lightDir[2]);
+          faceList.push({ pts: [p0, p1, p2, p3], z: avgZ, diff, tone: part.tone });
+        }
+      }
+
+      faceList.sort((a, b) => a.z - b.z);
+
+      for (const face of faceList) {
+        ctx.beginPath();
+        ctx.moveTo(face.pts[0].sx, face.pts[0].sy);
+        for (let i = 1; i < face.pts.length; i++) ctx.lineTo(face.pts[i].sx, face.pts[i].sy);
+        ctx.closePath();
+
+        if (robotMode === 'wire') {
+          ctx.strokeStyle = face.tone === 'core' ? '#e5a95c' : 'rgba(243, 237, 230, 0.55)';
+          ctx.lineWidth = face.tone === 'core' ? 1.8 : 1;
+          ctx.stroke();
+        } else if (robotMode === 'scan') {
+          ctx.fillStyle = face.tone === 'core' ? 'rgba(229, 169, 92, 0.45)' : 'rgba(200, 125, 75, 0.08)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(229, 169, 92, 0.72)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        } else {
+          if (face.tone === 'core') {
+            ctx.fillStyle = '#f2b866';
+          } else if (face.tone === 'accent') {
+            ctx.fillStyle = `rgb(${Math.round(215 * face.diff + 30)}, ${Math.round(135 * face.diff + 20)}, ${Math.round(75 * face.diff + 15)})`;
+          } else if (face.tone === 'dark') {
+            ctx.fillStyle = `rgb(${Math.round(52 * face.diff + 12)}, ${Math.round(44 * face.diff + 10)}, ${Math.round(38 * face.diff + 9)})`;
+          } else {
+            ctx.fillStyle = `rgb(${Math.round(118 * face.diff + 20)}, ${Math.round(103 * face.diff + 17)}, ${Math.round(90 * face.diff + 15)})`;
+          }
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(243, 237, 230, 0.14)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(renderRobot);
+    }
+    requestAnimationFrame(renderRobot);
+
+    /* --- CLOCK & DATA LOGIC --- */
+    function updateISTClock() {
+      const ist = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
+      const f = document.getElementById('istClock');
+      const h = document.getElementById('headerClock');
+      if (f) f.textContent = `${ist} (ist)`;
+      if (h) h.textContent = `${ist} ist`;
     }
     updateISTClock();
     setInterval(updateISTClock, 1000);
@@ -646,10 +786,7 @@
         if (sRes.ok) {
           const sJson = await sRes.json();
           if (Array.isArray(sJson) && sJson.length) {
-            sectorsConfig = sJson.map(s => ({
-              name: s.name,
-              code: s.code || s.name.slice(0, 3).toLowerCase()
-            }));
+            sectorsConfig = sJson.map(s => ({ name: s.name, code: s.code || s.name.slice(0, 3).toLowerCase() }));
           }
         }
       } catch (_) {}
@@ -658,9 +795,7 @@
         const dRes = await fetch(`./data.json?t=${Date.now()}`);
         if (dRes.ok) {
           const dJson = await dRes.json();
-          if (dJson && Array.isArray(dJson.items) && dJson.items.length) {
-            briefingData = dJson;
-          }
+          if (dJson && Array.isArray(dJson.items) && dJson.items.length) briefingData = dJson;
         }
       } catch (_) {}
 
@@ -685,31 +820,33 @@
       document.getElementById('liveEditionBadge').textContent = briefingData.edition_label || briefingData.briefing_date.toLowerCase();
       document.getElementById('liveSystemCount').textContent = `${briefingData.items.length} systems`;
       document.getElementById('liveSectorCount').textContent = `${sectorsConfig.length} sectors`;
-      document.getElementById('ctaEditionText').textContent = `${briefingData.briefing_date.toLowerCase()} edition`;
       document.getElementById('watchlistCount').textContent = watchlist.length;
 
-      renderSectorStrip();
+      renderChapterRail();
       renderShowcase();
       renderArchiveStrip();
     }
 
-    function renderSectorStrip() {
-      const sectors = ['All', ...sectorsConfig.map(s => s.name)];
-      document.getElementById('sectorFilterStrip').innerHTML = sectors.map(sec => {
-        const isActive = activeSector.toLowerCase() === sec.toLowerCase();
+    function renderChapterRail() {
+      const chapters = ['All', ...sectorsConfig.map(s => s.name)];
+      const romans = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+      document.getElementById('chapterRail').innerHTML = chapters.map((sec, idx) => {
+        const active = activeSector.toLowerCase() === sec.toLowerCase();
         const count = sec === 'All'
           ? briefingData.items.length
           : briefingData.items.filter(i => i.sector.toLowerCase() === sec.toLowerCase()).length;
         return `
           <button
             onclick="setSector('${sec}')"
-            class="px-3.5 py-1.5 rounded-md text-xs transition ${
-              isActive
-                ? 'bg-[var(--accent-pill)] text-white font-semibold'
-                : 'bg-[var(--bg-card)] text-[var(--ink-secondary)] border border-[var(--line-subtle)] hover:border-[var(--line-hover)]'
+            class="shrink-0 py-1 transition flex items-center gap-2 ${
+              active
+                ? 'text-[var(--accent-amber)] font-semibold border-b-2 border-[var(--accent-amber)]'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }"
           >
-            ${sec.toLowerCase()} <span class="opacity-75 ml-0.5">${count}</span>
+            <span class="opacity-60">${romans[idx] || idx}</span>
+            <span>${sec.toLowerCase()}</span>
+            <span class="text-[11px] opacity-70">[${count}]</span>
           </button>
         `;
       }).join('');
@@ -720,29 +857,28 @@
       const container = document.getElementById('showcaseList');
       if (!items.length) {
         container.innerHTML = `
-          <div class="col-span-full landscape-card p-10 text-center">
-            <div class="font-heading text-xl font-bold">No matching systems</div>
-            <p class="text-sm text-[var(--ink-secondary)] mt-1">Switch sectors or clear your search filter.</p>
+          <div class="col-span-full dossier-card p-12 text-center">
+            <div class="font-monumental text-3xl font-bold">No systems match this filter</div>
+            <p class="text-sm text-[var(--ink-secondary)] mt-1">Select another chapter or clear the search filter.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = items.map((item, index) => {
-        const num = String(index + 1).padStart(2, '0');
+      container.innerHTML = items.map((item, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
         const isSaved = watchlist.includes(item.id);
         return `
-          <article class="landscape-card p-6 sm:p-8 flex flex-col justify-between">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <!-- Left Column: Title, Company & Summary -->
-              <div class="lg:col-span-6 flex flex-col justify-between h-full">
+          <article class="dossier-card p-6 sm:p-8 flex flex-col justify-between">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div class="lg:col-span-6 flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between gap-3 font-mono-label text-xs mb-3">
-                    <span class="text-[var(--accent-blue)]">${num} · ${item.sector.toLowerCase()}</span>
+                  <div class="flex items-center justify-between gap-2 font-mono-label text-xs mb-3">
+                    <span class="text-[var(--accent-amber)]">${num} · ${item.sector.toLowerCase()}</span>
                     <span class="text-[var(--ink-muted)]">${item.date.toLowerCase()}</span>
                   </div>
 
-                  <h3 class="font-heading text-xl sm:text-2xl font-bold leading-snug text-[var(--ink-primary)]">
+                  <h3 class="font-monumental text-2xl sm:text-3xl font-bold leading-tight text-[var(--ink-primary)]">
                     ${item.title}
                   </h3>
 
@@ -755,37 +891,32 @@
                   </p>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-[var(--line-subtle)] flex items-center justify-between gap-4">
-                  <button onclick="openDetailModal('${item.id}')" class="editorial-link text-xs font-medium">
-                    <span>view specs</span>
-                    <span>↗</span>
+                <div class="mt-6 pt-4 border-t border-[var(--line-subtle)] flex items-center justify-between font-mono-label text-xs">
+                  <button onclick="openDetailModal('${item.id}')" class="text-[var(--ink-primary)] hover:text-[var(--accent-amber)] transition">
+                    inspect dossier ↗
                   </button>
-
-                  <button onclick="toggleSave('${item.id}')" class="font-mono-label text-xs text-[var(--ink-muted)] hover:text-[var(--accent-blue)] transition">
+                  <button onclick="toggleSave('${item.id}')" class="text-[var(--ink-muted)] hover:text-[var(--accent-amber)] transition">
                     ${isSaved ? '★ saved' : '+ save'}
                   </button>
                 </div>
               </div>
 
-              <!-- Right Column: Recessed Technical Dossier -->
-              <div class="lg:col-span-6 h-full">
-                <div class="h-full rounded-lg bg-[var(--bg-soft)] border border-[var(--line-subtle)] p-5 flex flex-col justify-between">
+              <div class="lg:col-span-6">
+                <div class="h-full rounded-lg bg-[var(--bg-recess)] border border-[var(--line-subtle)] p-5 flex flex-col justify-between">
                   <div>
-                    <div class="flex items-center justify-between font-mono-label text-[11px] text-[var(--ink-muted)] pb-3 mb-3.5 border-b border-[var(--line-subtle)]">
-                      <span>technical specifications</span>
-                      <span class="text-[var(--accent-blue)]">${item.status}</span>
+                    <div class="flex items-center justify-between font-mono-label text-[11px] text-[var(--ink-muted)] pb-3 mb-3 border-b border-[var(--line-subtle)]">
+                      <span>specifications</span>
+                      <span class="text-[var(--accent-amber)]">${item.status}</span>
                     </div>
-
                     <ul class="space-y-2.5 text-xs sm:text-sm text-[var(--ink-primary)]">
                       ${(item.specs || []).map(spec => `
                         <li class="flex items-start gap-2.5">
-                          <span class="font-mono-label text-xs text-[var(--accent-blue)] mt-0.5">—</span>
+                          <span class="font-mono-label text-xs text-[var(--accent-amber)] mt-0.5">›</span>
                           <span>${spec}</span>
                         </li>
                       `).join('')}
                     </ul>
                   </div>
-
                   <div class="mt-5 pt-3 border-t border-[var(--line-subtle)] flex items-center justify-between font-mono-label text-[11px] text-[var(--ink-muted)]">
                     <span>${item.id}</span>
                     <span>${item.source_title || 'verified'}</span>
@@ -804,19 +935,19 @@
       document.getElementById('archiveTrack').innerHTML = looped.map((item, idx) => `
         <button
           onclick="openDetailModal('${item.id}')"
-          class="w-80 sm:w-96 shrink-0 bg-[var(--bg-card)] border border-[var(--line-subtle)] hover:border-[var(--accent-blue)] rounded-lg p-5 text-left transition flex flex-col justify-between"
+          class="w-80 sm:w-96 shrink-0 bg-[var(--bg-card)] border border-[var(--line-subtle)] hover:border-[var(--accent-amber)] rounded-lg p-5 text-left transition flex flex-col justify-between"
         >
           <div>
             <div class="flex items-center justify-between font-mono-label text-[11px] mb-2">
-              <span class="text-[var(--accent-blue)]">${item.sector.toLowerCase()}</span>
-              <span class="text-[var(--ink-muted)]">${String((idx % baseItems.length) + 1).padStart(2, '0')}</span>
+              <span class="text-[var(--accent-amber)]">${item.sector.toLowerCase()}</span>
+              <span class="text-[var(--ink-muted)]">#${String((idx % baseItems.length) + 1).padStart(2, '0')}</span>
             </div>
-            <div class="font-heading text-lg font-bold leading-snug line-clamp-2">${item.title}</div>
+            <div class="font-monumental text-xl font-bold leading-snug line-clamp-2">${item.title}</div>
             <div class="text-xs text-[var(--ink-secondary)] mt-1.5 line-clamp-1">${item.company}</div>
           </div>
           <div class="mt-4 pt-3 border-t border-[var(--line-subtle)] flex items-center justify-between font-mono-label text-[11px] text-[var(--ink-muted)]">
             <span>${item.date}</span>
-            <span>inspect ↗</span>
+            <span>open ↗</span>
           </div>
         </button>
       `).join('');
@@ -824,23 +955,22 @@
 
     function setSector(sec) {
       activeSector = sec;
-      renderSectorStrip();
+      renderChapterRail();
       renderShowcase();
     }
 
     function toggleLatestOnly() {
       latestOnly = !latestOnly;
       const btn = document.getElementById('latestOnlyBtn');
-      btn.classList.toggle('bg-[var(--accent-pill)]', latestOnly);
-      btn.classList.toggle('text-white', latestOnly);
+      btn.classList.toggle('bg-[var(--accent-amber)]', latestOnly);
+      btn.classList.toggle('text-[#0b0a09]', latestOnly);
       btn.classList.toggle('font-semibold', latestOnly);
       renderShowcase();
     }
 
     function toggleWatchlistOnly() {
       savedOnly = !savedOnly;
-      const btn = document.getElementById('watchlistBtn');
-      btn.classList.toggle('border-[var(--accent-blue)]', savedOnly);
+      document.getElementById('watchlistBtn').classList.toggle('border-[var(--accent-amber)]', savedOnly);
       renderShowcase();
       document.getElementById('briefing').scrollIntoView({ behavior: 'smooth' });
     }
@@ -851,7 +981,7 @@
       document.getElementById('watchlistCount').textContent = watchlist.length;
       renderShowcase();
       if (activeModalId === id) {
-        document.getElementById('modalSaveBtn').textContent = watchlist.includes(id) ? '★ Saved in list' : 'Save to list';
+        document.getElementById('modalSaveBtn').textContent = watchlist.includes(id) ? '★ saved in list' : 'save to list';
       }
     }
 
@@ -865,34 +995,14 @@
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalSummary').textContent = item.summary;
       document.getElementById('modalSpecs').innerHTML = (item.specs || []).map(s => `<li>• ${s}</li>`).join('');
-      document.getElementById('modalSaveBtn').textContent = watchlist.includes(id) ? '★ Saved in list' : 'Save to list';
+      document.getElementById('modalSaveBtn').textContent = watchlist.includes(id) ? '★ saved in list' : 'save to list';
       const link = document.getElementById('modalSourceLink');
       link.href = item.source_url || 'https://github.com/Amoghhhh04/Daily-Inv';
-      link.querySelector('span').textContent = item.source_title || 'visit source';
+      link.textContent = `${item.source_title || 'source'} ↗`;
       document.getElementById('detailModal').classList.remove('hidden');
     }
     function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); activeModalId = null; }
     function toggleModalSave() { if (activeModalId) toggleSave(activeModalId); }
-
-    function openDigestModal() {
-      const lines = [
-        `DAILY-INV · INDIAN DEEP-TECH & INDUSTRIAL BRIEFING`,
-        `Edition: ${briefingData.briefing_date} (${briefingData.generated_at_ist})`,
-        `====================================================================`,
-        ...briefingData.items.map((item, idx) =>
-          `\n[${idx + 1}] ${item.sector.toUpperCase()} | ${item.title}\n    ${item.company} (${item.date} · ${item.status})\n    ${item.summary}\n    Specs: ${(item.specs || []).join(' | ')}`
-        )
-      ];
-      document.getElementById('digestContent').textContent = lines.join('\n');
-      document.getElementById('digestModal').classList.remove('hidden');
-    }
-    function closeDigestModal() { document.getElementById('digestModal').classList.add('hidden'); }
-    function copyDigestText() {
-      navigator.clipboard.writeText(document.getElementById('digestContent').textContent);
-      const btn = document.getElementById('copyDigestBtn');
-      btn.textContent = 'copied';
-      setTimeout(() => (btn.textContent = 'copy text'), 1500);
-    }
 
     function openSectorModal() {
       draftSectors = JSON.parse(JSON.stringify(sectorsConfig));
@@ -906,7 +1016,7 @@
       document.getElementById('draftSectorList').innerHTML = draftSectors.map((s, idx) => `
         <div class="px-4 py-2.5 flex items-center justify-between text-xs">
           <span class="font-medium">${s.name}</span>
-          <button onclick="removeDraftSector(${idx})" class="font-mono-label text-[var(--ink-muted)] hover:text-[var(--accent-blue)]">remove</button>
+          <button onclick="removeDraftSector(${idx})" class="font-mono-label text-[var(--ink-muted)] hover:text-[var(--accent-amber)]">remove</button>
         </div>
       `).join('');
     }
@@ -972,7 +1082,6 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDetailModal();
-        closeDigestModal();
         closeSectorModal();
       }
     });
