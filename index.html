@@ -1,521 +1,442 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily-Inv — Indian Deep-Tech &amp; Industrial Intelligence</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#C5FFCD',
-        'on-primary': '#003919',
-        'primary-container': '#3DF285',
-        'on-primary-container': '#003919',
-        'secondary': '#8DD79C',
-        'on-secondary': '#003919',
-        'secondary-container': '#005528',
-        'on-secondary-container': '#C5FFCD',
-        'tertiary': '#FFEFDC',
-        'on-tertiary': '#432C00',
-        'tertiary-container': '#FFCD7E',
-        'on-tertiary-container': '#432C00',
-        'error': '#FFB4AB',
-        'on-error': '#690005',
-        'error-container': '#93000A',
-        'on-error-container': '#FFDAD6',
-        'background': '#0D150E',
-        'on-background': '#DBE5D9',
-        'surface': '#0D150E',
-        'surface-dim': '#081009',
-        'surface-bright': '#232C24',
-        'surface-container-lowest': '#081009',
-        'surface-container-low': '#151E16',
-        'surface-container': '#19221A',
-        'surface-container-high': '#232C24',
-        'surface-container-highest': '#2E372F',
-        'on-surface': '#DBE5D9',
-        'surface-variant': '#3C4A3D',
-        'on-surface-variant': '#BACBBA',
-        'outline': '#859585',
-        'outline-variant': '#263428',
-        'inverse-surface': '#DBE5D9',
-        'inverse-on-surface': '#151E16',
-        'inverse-primary': '#006D35',
-        'shadow': '#000000',
-        'scrim': '#000000',
-      },
-      borderRadius: {
-        'xs': '4px',
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '10px',
-        'lg': '14px',
-        'xl': '18px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '56px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Space Grotesk"', 'sans-serif'],
-        'headline': ['"Space Grotesk"', 'sans-serif'],
-        'title': ['"Space Grotesk"', 'sans-serif'],
-        'body': ['"Ubuntu"', 'sans-serif'],
-        'label': ['"Space Mono"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily-INV — Indian Deep-Tech &amp; Industrial Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+    :root {
+      --bg-ground: #0c1a1d;
+      --bg-tile: #112529;
+      --bg-tile-elevated: #152e33;
+      --bg-recess: #091417;
+      --accent-mint: #5eff88;
+      --accent-mint-dim: rgba(94, 255, 136, 0.12);
+      --accent-mint-border: rgba(94, 255, 136, 0.28);
+      --ink-primary: #eefaf2;
+      --ink-secondary: rgba(238, 250, 242, 0.72);
+      --ink-muted: rgba(238, 250, 242, 0.45);
+      --border-tile: rgba(94, 255, 136, 0.14);
+      --border-tile-hover: rgba(94, 255, 136, 0.48);
     }
-    [hidden] { display: none !important; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    details summary::-webkit-details-marker { display: none; }
-    dialog::backdrop { background: rgba(8, 16, 9, 0.82); }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ground);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Single unified rectangle for INV */
+    .inv-rect {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 5px;
+      border: 1.5px solid var(--accent-mint);
+      background-color: var(--accent-mint-dim);
+      color: var(--accent-mint);
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+    }
+
+    /* Ethiack-style modular bento tile */
+    .bento-tile {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--border-tile);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .bento-tile:hover {
+      border-color: var(--border-tile-hover);
+      background-color: var(--bg-tile-elevated);
+      transform: translateY(-2px);
+    }
+
+    .tile-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-mint);
+      background: var(--accent-mint-dim);
+      border: 1px solid var(--accent-mint-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mint-btn {
+      background-color: var(--accent-mint);
+      color: #091417;
+      font-weight: 600;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .mint-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Interactive radar / node shader canvas inside tile */
+    .node-dot {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .bento-tile:hover .node-dot {
+      box-shadow: 0 0 18px rgba(94, 255, 136, 0.55);
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
-  <div class="min-h-[1024px] flex flex-col bg-surface-dim" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="min-h-screen flex flex-col selection:bg-[#5eff88] selection:text-[#091417]">
 
-    <!-- IDE / TERMINAL TOP TAB BAR -->
-    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-12 flex items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-xs overflow-x-auto">
-          <a href="#top" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-t-xs bg-surface-container-low border-t-2 border-primary-container font-label text-label-md text-primary">
-            <span class="w-2 h-2 rounded-xs bg-primary-container inline-block"></span>
-            <span data-design-text-token="label-md">Daily-Inv.page</span>
-          </a>
-          <a href="#pillars" class="hidden sm:inline-flex items-center px-gutter-md py-gutter-xs font-label text-label-md text-outline hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-md">Sectors.section</span>
-          </a>
-          <a href="#briefing" class="hidden sm:inline-flex items-center px-gutter-md py-gutter-xs font-label text-label-md text-outline hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-md">Briefing.section</span>
-          </a>
-          <a href="#notes" class="hidden md:inline-flex items-center px-gutter-md py-gutter-xs font-label text-label-md text-outline hover:text-on-surface transition-colors duration-state-change">
-            <span data-design-text-token="label-md">Workflow.section</span>
+  <!-- TOP CODE-STYLE HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0c1a1d]/90 backdrop-blur-md border-b border-[var(--border-tile)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="#" class="font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)] inline-flex items-center gap-1.5">
+          <span>Daily-</span>
+          <span class="inv-rect font-mono-code text-xs sm:text-sm font-bold">INV</span>
+        </a>
+        <span class="hidden lg:inline-block font-mono-code text-xs text-[var(--ink-muted)]">
+          // india.deeptech.briefing(<span id="headerDateCode" class="text-[#5eff88]">"2026-12-13"</span>)
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono-code text-xs text-[var(--ink-secondary)]">
+        <a href="#overview" class="hover:text-[#5eff88] transition">01.OVERVIEW</a>
+        <a href="#briefing" class="hover:text-[#5eff88] transition">02.DOSSIERS</a>
+        <a href="#workflow" class="hover:text-[#5eff88] transition">03.PROTOCOL</a>
+      </nav>
+
+      <button
+        onclick="openSectorModal()"
+        class="mint-btn px-4 py-2 rounded-lg font-mono-code text-xs"
+      >
+        EDIT_SECTORS()
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- BENTO TILE SHOWCASE: EXPLAINS THE ENTIRE PLATFORM AT A GLANCE -->
+    <section id="overview" class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+
+        <!-- TILE 1: HERO / CORE THESIS (7 COLS) -->
+        <div class="bento-tile md:col-span-7 p-7 sm:p-10 flex flex-col justify-between min-h-[340px]">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <span class="tile-tag">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#5eff88]"></span>
+                CONTINUOUS INTELLIGENCE
+              </span>
+              <span id="liveEditionBadge" class="font-mono-code text-xs text-[var(--ink-muted)]">Dec 13, 2026</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.06] text-[var(--ink-primary)]">
+              Indian Deep-Tech &amp; Industrial Systems. <span class="text-[#5eff88]">Verified, Continuous.</span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-xl">
+              Autonomous tracking of defense hardware, rare-earth magnet plants, edge physical-AI silicon, orbital rockets, and circular materials built in India.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-[var(--border-tile)] flex flex-wrap items-center gap-3">
+            <a href="#briefing" class="mint-btn px-5 py-2.5 rounded-lg font-mono-code text-xs">
+              INSPECT_BRIEFING →
+            </a>
+            <button
+              onclick="openSectorModal()"
+              class="px-5 py-2.5 rounded-lg bg-[var(--bg-recess)] border border-[var(--border-tile)] hover:border-[#5eff88] font-mono-code text-xs text-[var(--ink-primary)] transition"
+            >
+              CONFIGURE_SECTORS
+            </button>
+          </div>
+        </div>
+
+        <!-- TILE 2: LIVE CONSOLE.LOG TELEMETRY TILE (5 COLS) -->
+        <div class="bento-tile md:col-span-5 p-6 sm:p-7 flex flex-col justify-between bg-[var(--bg-recess)]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="tile-tag">CONSOLE.LOG</span>
+              <span class="font-mono-code text-[11px] text-[#5eff88]">LIVE_STREAM</span>
+            </div>
+
+            <div id="consoleFeed" class="font-mono-code text-xs space-y-2.5 text-[var(--ink-secondary)] leading-relaxed">
+              <div><span class="text-[#5eff88]">[09:00 IST]</span> Synced <span class="text-white">data.json</span> &amp; <span class="text-white">sectors.json</span></div>
+              <div><span class="text-[#5eff88]">[DEFENSE]</span> IIT Kanpur Military Drone Hub (₹500 Cr)</div>
+              <div><span class="text-[#5eff88]">[MFG]</span> Midwest NdFeB Magnet Plant (500 TPA)</div>
+              <div><span class="text-[#5eff88]">[TECH]</span> Clean Future CF-1 Physical AI Silicon</div>
+              <div><span class="text-[#5eff88]">[DRONES]</span> Zen VYOMRAK 40 m/s Interceptor</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[var(--border-tile)] grid grid-cols-3 gap-2 font-mono-code">
+            <div class="rounded-lg bg-[var(--bg-tile)] p-3 border border-[var(--border-tile)]">
+              <div class="text-[10px] text-[var(--ink-muted)]">SYSTEMS</div>
+              <div id="metricSystems" class="text-xl font-bold text-[#5eff88] mt-0.5">8</div>
+            </div>
+            <div class="rounded-lg bg-[var(--bg-tile)] p-3 border border-[var(--border-tile)]">
+              <div class="text-[10px] text-[var(--ink-muted)]">SECTORS</div>
+              <div id="metricSectors" class="text-xl font-bold text-white mt-0.5">7</div>
+            </div>
+            <div class="rounded-lg bg-[var(--bg-tile)] p-3 border border-[var(--border-tile)]">
+              <div class="text-[10px] text-[var(--ink-muted)]">POLL</div>
+              <div class="text-xl font-bold text-white mt-0.5">60s</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TILE 3: INTERACTIVE SECTOR MATRIX DIAGRAM (4 COLS) -->
+        <div class="bento-tile md:col-span-4 p-6 flex flex-col justify-between" onmousemove="moveRadar(event, this)">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="tile-tag">INTERACTIVE DIAGRAM</span>
+              <span class="font-mono-code text-[11px] text-[var(--ink-muted)]">7 NODES</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white">Sector Coverage Graph</h2>
+            <p class="text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">
+              Click any sector node below to filter the live dossier feed immediately.
+            </p>
+          </div>
+
+          <div id="diagramNodes" class="my-6 grid grid-cols-2 gap-2 font-mono-code text-xs"></div>
+
+          <div class="font-mono-code text-[11px] text-[#5eff88] flex items-center justify-between pt-3 border-t border-[var(--border-tile)]">
+            <span>STATUS: ACTIVE</span>
+            <span>PAN-INDIA</span>
+          </div>
+        </div>
+
+        <!-- TILE 4: PLATFORM PRODUCT / SPEC VERIFICATION (4 COLS) -->
+        <div class="bento-tile md:col-span-4 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="tile-tag">PLATFORM PRODUCT</span>
+              <span class="font-mono-code text-[11px] text-[var(--ink-muted)]">SPEC-FIRST</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white">Structured Hardware Specs</h2>
+            <p class="text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">
+              Every entry strips PR noise down to capex outlay, payload capacity, indigenization %, and trial validation.
+            </p>
+          </div>
+
+          <div class="my-5 rounded-xl bg-[var(--bg-recess)] border border-[var(--border-tile)] p-4 font-mono-code text-xs space-y-2">
+            <div class="flex justify-between">
+              <span class="text-[var(--ink-muted)]">AK-203 SHER</span>
+              <span class="text-[#5eff88]">100% INDIGENOUS</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--ink-muted)]">VIKRAM-1 LEO</span>
+              <span class="text-[#5eff88]">350 KG PAYLOAD</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--ink-muted)]">VYOMRAK UAV</span>
+              <span class="text-[#5eff88]">40 M/S SPRINT</span>
+            </div>
+          </div>
+
+          <a href="#briefing" class="font-mono-code text-xs text-[#5eff88] hover:underline">
+            VIEW_ALL_SPECS →
           </a>
         </div>
 
-        <div class="flex items-center gap-gutter-md">
-          <span id="liveEditionBadge" class="hidden sm:inline-block font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">Dec 13, 2026</span>
-          <!-- COMPONENT: button-primary -->
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openSectorModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
-            <span data-design-text-token="label-md">Manage Sectors</span>
+        <!-- TILE 5: INFO HUB & GITHUB REPO SYNC (4 COLS) -->
+        <div class="bento-tile md:col-span-4 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="tile-tag">INFO HUB</span>
+              <span class="font-mono-code text-[11px] text-[var(--ink-muted)]">GIT-BACKED</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white">Self-Updating JSON Pipeline</h2>
+            <p class="text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">
+              Powered directly by <code class="text-[#5eff88]">data.json</code> and <code class="text-[#5eff88]">sectors.json</code> in <code class="text-white">Amoghhhh04/Daily-Inv</code>.
+            </p>
+          </div>
+
+          <div class="my-5 rounded-xl bg-[var(--bg-recess)] border border-[var(--border-tile)] p-4 font-mono-code text-xs space-y-1.5 text-[var(--ink-secondary)]">
+            <div><span class="text-[#5eff88]">→</span> Add sectors in browser</div>
+            <div><span class="text-[#5eff88]">→</span> Commits to sectors.json</div>
+            <div><span class="text-[#5eff88]">→</span> Dispatches GitHub workflow</div>
+          </div>
+
+          <button onclick="openSectorModal()" class="text-left font-mono-code text-xs text-[#5eff88] hover:underline">
+            OPEN_SECTOR_MANAGER →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LIVE DOSSIER TILES SECTION -->
+    <section id="briefing" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 border-t border-[var(--border-tile)]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="tile-tag mb-2">02 // VERIFIED DOSSIERS</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Tracked Systems</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Filter by system, org, spec..."
+            class="px-3.5 py-2 text-xs font-mono-code bg-[var(--bg-tile)] border border-[var(--border-tile)] rounded-lg text-white placeholder-[var(--ink-muted)] focus:outline-none focus:border-[#5eff88] w-56 sm:w-64"
+          />
+          <button
+            id="latestOnlyBtn"
+            onclick="toggleLatestOnly()"
+            class="px-3.5 py-2 text-xs font-mono-code rounded-lg border border-[var(--border-tile)] bg-[var(--bg-tile)] text-[var(--ink-secondary)] hover:border-[#5eff88] transition"
+          >
+            LATEST_ONLY
           </button>
         </div>
       </div>
-    </header>
 
-    <!-- MAIN IDE WORKSPACE + RIGHT CONSOLE RAIL -->
-    <div id="top" class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-outline-variant bg-surface">
+      <!-- Sector Filter Strip -->
+      <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-2 mb-8"></div>
 
-      <!-- PRIMARY CANVAS COLUMN (10 cols on lg) -->
-      <main class="lg:col-span-9 xl:col-span-10 flex flex-col">
+      <!-- Bento Dossier Grid -->
+      <div id="showcaseList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
 
-        <!-- HERO BENTO-MATRIX FRAME (Inspired by Hackian Reference) -->
-        <section class="p-gutter-md sm:p-gutter-lg border-b border-outline-variant">
-          <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest">
-            <!-- Background Cyber-Industrial Image -->
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgGrDno29DfUddRUzx9CYqSAy30YYUXQAQgEmh6XCVY3LYTCPu_sDFgXd7UBTfslbN_PvibrVJUpP8ryLKkBK5l6RW-26quWpGgU4Ucd9RND-fQwi0GeZHzn_gowMTPifsrIuLtIxgxbRh0OuxJV3A69adiIqslO4ZInLF1SOZq1p4OHYPr9NYpSAILlHxvm9tZ_4A7oQZjYBJfSCPA8Lg---4PwtMJ-KM8IyRL21b03jvB2SQ7VlbbL7V1YKnPw" alt="Indian deep-tech autonomous drone and silicon wafer matrix" class="absolute inset-0 w-full h-full object-cover opacity-65">
-            <div class="absolute inset-0 bg-surface-dim/55"></div>
+    <!-- PROTOCOL / FAQ TILE -->
+    <section id="workflow" class="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-16">
+      <div class="bento-tile p-6 sm:p-8 divide-y divide-[var(--border-tile)]">
+        <details class="pb-5 group" open>
+          <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-bold text-white list-none">
+            <span>How does Daily-INV stay synced?</span>
+            <span class="font-mono-code text-sm text-[#5eff88] group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
+            The interface fetches <code class="font-mono-code text-xs text-[#5eff88]">./data.json</code> and <code class="font-mono-code text-xs text-[#5eff88]">./sectors.json</code> directly from your GitHub Pages repo and refreshes automatically every 60 seconds.
+          </p>
+        </details>
 
-            <!-- Bento Grid Overlay -->
-            <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-xs p-gutter-xs">
-
-              <!-- Tile 1: Solid Electric Mint Intro Tile -->
-              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="col-span-2 sm:col-span-2 lg:col-span-2 bg-primary-container text-on-primary-container rounded-sm p-gutter-md flex flex-col justify-between min-h-40">
-                <div class="font-label text-label-sm uppercase" data-design-text-token="label-sm">
-                  HELLO,<br>THIS IS<br>DAILY-INV.
-                </div>
-                <div class="font-label text-label-sm uppercase" data-design-text-token="label-sm">
-                  INDIAN DEEP-TECH &amp; INDUSTRIAL BRIEFING
-                </div>
-              </div>
-
-              <!-- Empty Translucent Grid Cells (Row 1) -->
-              <div class="hidden lg:block rounded-sm border border-outline-variant bg-surface-container-lowest/40 min-h-40"></div>
-              <div class="hidden lg:block rounded-sm border border-outline-variant bg-surface-container-lowest/25 min-h-40"></div>
-              <div class="hidden sm:block rounded-sm border border-outline-variant bg-surface-container-lowest/30 min-h-40"></div>
-              <div class="hidden sm:block rounded-sm border border-outline-variant bg-surface-container-lowest/35 min-h-40"></div>
-              <div class="hidden lg:flex rounded-sm border border-outline-variant bg-surface-container-low/85 p-gutter-md flex-col justify-between min-h-40">
-                <div class="flex items-center gap-gutter-xs font-label text-label-md text-primary">
-                  <span class="material-symbols-outlined text-body-md text-primary-container" aria-hidden="true">hub</span>
-                  <span data-design-text-token="label-md">Daily-Inv</span>
-                </div>
-                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
-                  Autonomous.<br>Indigenous.<br>Industrial.
-                </p>
-              </div>
-
-              <!-- Row 2: Giant Spaced Display Letters D A I L Y I N V -->
-              <div class="rounded-sm border border-outline-variant bg-primary/15 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">D</span>
-              </div>
-              <div class="rounded-sm border border-outline-variant bg-primary/10 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">A</span>
-              </div>
-              <div class="rounded-sm border border-outline-variant bg-primary/10 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">I</span>
-              </div>
-              <div class="rounded-sm border border-outline-variant bg-primary/15 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">L</span>
-              </div>
-              <div class="rounded-sm border border-outline-variant bg-primary/10 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">Y</span>
-              </div>
-              <div class="rounded-sm border border-outline-variant bg-primary/15 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">I</span>
-              </div>
-              <div class="col-span-2 sm:col-span-2 lg:col-span-1 rounded-sm border border-outline-variant bg-primary/15 flex items-center justify-center py-gutter-lg">
-                <span class="font-label text-display-lg-mobile sm:text-display-lg text-primary" data-design-text-token="display-lg">NV</span>
-              </div>
-
-              <!-- Row 3: Code Snippet Tile + Headline Mission Tile -->
-              <div class="col-span-2 sm:col-span-2 lg:col-span-2 rounded-sm border border-outline-variant bg-surface-container-lowest/90 p-gutter-md flex flex-col gap-gutter-sm">
-                <span class="inline-flex self-start items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
-                  DEF TRACK_INDIA_TECH()
-                </span>
-                <pre class="font-label text-label-sm text-secondary overflow-x-auto leading-relaxed">FOR (SECTOR) {
-  INDIAN_DEEPTECH
-    .TRACK_DEFENSE()
-    .TRACK_SILICON()
-    .TRACK_ORBITAL()
-}</pre>
-              </div>
-
-              <div class="col-span-2 sm:col-span-2 lg:col-span-5 rounded-sm border border-outline-variant bg-surface-container-low/85 p-gutter-lg flex flex-col justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-sm">
-                  <h1 class="font-display text-headline-lg-mobile sm:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
-                    Tracking India’s next generation of hardware and engineering.
-                  </h1>
-                  <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
-                    Verified milestones, industrial deployments, and technical specs across defense, manufacturing, silicon, aerospace, and autonomous systems.
-                  </p>
-                </div>
-
-                <!-- Floating Pill Nav Dock inside Hero -->
-                <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant">
-                  <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md">
-                    <a href="#briefing" class="text-on-surface hover:text-primary-container transition-colors" data-design-text-token="label-md">Briefing</a>
-                    <a href="#pillars" class="text-on-surface-variant hover:text-primary-container transition-colors" data-design-text-token="label-md">Sectors</a>
-                    <a href="#notes" class="text-on-surface-variant hover:text-primary-container transition-colors" data-design-text-token="label-md">Workflow</a>
-                  </div>
-                  <div class="flex items-center gap-gutter-sm">
-                    <a href="#briefing" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors">
-                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">explore</span>
-                      <span data-design-text-token="label-lg">Explore Systems</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        <!-- CORE ENGINEERING SECTORS -->
-        <section id="pillars" class="p-gutter-md sm:p-gutter-lg border-b border-outline-variant">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm mb-gutter-lg">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">// COVERAGE_MATRIX</span>
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Core Engineering Sectors</h2>
-            </div>
-            <span class="font-label text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">04 PRIMARY VERTICALS</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
-            <!-- COMPONENT: card-elevated -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:bg-surface-container hover:border-outline transition-colors duration-state-change ease-state-change">
-              <header class="flex flex-col gap-gutter-xs">
-                <p class="font-label text-label-sm text-primary-container uppercase" data-design-text-token="label-sm">Defense &amp; UAV</p>
-                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Indigenous Platforms</h3>
-              </header>
-              <div>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  Military drone hubs, counter-UAS interceptors, and domestic small-arms milestones.
-                </p>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:bg-surface-container hover:border-outline transition-colors duration-state-change ease-state-change">
-              <header class="flex flex-col gap-gutter-xs">
-                <p class="font-label text-label-sm text-primary-container uppercase" data-design-text-token="label-sm">Manufacturing</p>
-                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Critical Materials</h3>
-              </header>
-              <div>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  Sintered rare-earth magnet plants, mineral refining, and industrial capex scale-ups.
-                </p>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:bg-surface-container hover:border-outline transition-colors duration-state-change ease-state-change">
-              <header class="flex flex-col gap-gutter-xs">
-                <p class="font-label text-label-sm text-primary-container uppercase" data-design-text-token="label-sm">Tech &amp; Silicon</p>
-                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Edge AI Compute</h3>
-              </header>
-              <div>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  Edge AI processor architectures fusing camera, radar, and IMU sensor streams.
-                </p>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:bg-surface-container hover:border-outline transition-colors duration-state-change ease-state-change">
-              <header class="flex flex-col gap-gutter-xs">
-                <p class="font-label text-label-sm text-primary-container uppercase" data-design-text-token="label-sm">Space, Agri &amp; Circular</p>
-                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Applied Systems</h3>
-              </header>
-              <div>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  Orbital small-lift launch vehicles, precision agri robotics, and circular materials.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- TRACKED SYSTEMS BRIEFING -->
-        <section id="briefing" class="p-gutter-md sm:p-gutter-lg border-b border-outline-variant">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">// TRACKED_SYSTEMS</span>
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tracked Systems</h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <div class="relative">
-                <span class="material-symbols-outlined text-body-md text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
-                <input id="searchInput" type="text" placeholder="Search system or spec..." aria-label="Search tracked systems" class="pl-9 pr-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface placeholder:text-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-container w-56 sm:w-64">
-              </div>
-              <button id="latestOnlyBtn" type="button" onclick="toggleLatestOnly()" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant hover:border-outline hover:text-on-surface transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Latest Only</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Sector Filter Strip -->
-          <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-gutter-sm mb-gutter-lg"></div>
-
-          <!-- Systems Grid -->
-          <div id="showcaseList" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
-        </section>
-
-        <!-- WORKFLOW NOTES -->
-        <section id="notes" class="p-gutter-md sm:p-gutter-lg">
-          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <details class="group" open>
-              <summary class="flex items-center justify-between cursor-pointer font-headline text-title-md text-on-surface list-none">
-                <span data-design-text-token="title-md">How are updates loaded on the page?</span>
-                <span class="font-label text-label-lg text-primary-container group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <p class="mt-gutter-sm font-body text-body-md text-on-surface-variant leading-relaxed" data-design-text-token="body-md">
-                The page fetches <code class="font-label text-label-md text-primary">data.json</code> and <code class="font-label text-label-md text-primary">sectors.json</code> directly from your repository and refreshes automatically every 60 seconds.
-              </p>
-            </details>
-
-            <div class="border-t border-outline-variant"></div>
-
-            <details class="group">
-              <summary class="flex items-center justify-between cursor-pointer font-headline text-title-md text-on-surface list-none">
-                <span data-design-text-token="title-md">How do I add or remove sectors?</span>
-                <span class="font-label text-label-lg text-primary-container group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <p class="mt-gutter-sm font-body text-body-md text-on-surface-variant leading-relaxed" data-design-text-token="body-md">
-                Click <strong class="text-on-surface">Manage Sectors</strong> in the top bar to update <code class="font-label text-label-md text-primary">sectors.json</code> in GitHub or trigger your workflow directly.
-              </p>
-            </details>
-          </div>
-        </section>
-
-      </main>
-
-      <!-- RIGHT-HAND TELEMETRY CONSOLE RAIL (Matching Reference Console.log) -->
-      <aside class="hidden lg:flex lg:col-span-3 xl:col-span-2 flex-col border-l border-outline-variant bg-surface-container-lowest">
-        <div class="h-10 px-gutter-md border-b border-outline-variant flex items-center justify-between">
-          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Console.log</span>
-          <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-        </div>
-
-        <div class="p-gutter-md flex flex-col gap-gutter-md font-label text-label-sm">
-          <div class="text-outline leading-relaxed">
-            <div>01  %(****@</div>
-            <div>02  &amp;(*****&amp;@&amp;</div>
-            <div>03  #&amp;****/&amp;</div>
-            <div class="bg-primary-container text-on-primary-container px-1 inline-block font-bold">04  @/@.****#</div>
-            <div>05  &amp;*@@@@*/%</div>
-            <div>06  @@@@@@@@@@</div>
-          </div>
-
-          <div class="border-t border-outline-variant pt-gutter-md text-secondary leading-relaxed">
-            <div class="text-primary font-bold">class DailyInv {</div>
-            <div class="pl-3">edition = <span class="text-primary-container">&#34;2026.12&#34;</span>;</div>
-            <div class="pl-3">hub = <span class="text-primary-container">&#34;BLR_IN&#34;</span>;</div>
-            <div class="pl-3">sectors = <span id="consoleSectorCount" class="tabular-nums text-primary">7</span>;</div>
-            <div class="pl-3">systems = <span id="consoleSystemCount" class="tabular-nums text-primary">8</span>;</div>
-            <div class="pl-3">auto_sync = <span class="text-primary-container">true</span>;</div>
-            <div class="text-primary font-bold">}</div>
-          </div>
-
-          <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
-            <span class="text-outline uppercase" data-design-text-token="label-sm">QUICK_FILTERS</span>
-            <button type="button" onclick="setSector(&#39;Defense&#39;)" class="text-left text-on-surface-variant hover:text-primary-container transition-colors">.filter(&#34;Defense&#34;)</button>
-            <button type="button" onclick="setSector(&#39;Manufacturing&#39;)" class="text-left text-on-surface-variant hover:text-primary-container transition-colors">.filter(&#34;Manufacturing&#34;)</button>
-            <button type="button" onclick="setSector(&#39;Tech&#39;)" class="text-left text-on-surface-variant hover:text-primary-container transition-colors">.filter(&#34;Tech&#34;)</button>
-            <button type="button" onclick="setSector(&#39;Aerospace&#39;)" class="text-left text-on-surface-variant hover:text-primary-container transition-colors">.filter(&#34;Aerospace&#34;)</button>
-            <button type="button" onclick="setSector(&#39;All&#39;)" class="text-left text-primary-container hover:underline">.reset()</button>
-          </div>
-        </div>
-      </aside>
-
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-outline-variant bg-surface-container-lowest py-gutter-lg">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-label text-label-sm text-outline">
-        <div class="text-on-surface-variant" data-design-text-token="label-sm">Daily-Inv · Bengaluru, India</div>
-        <div class="tabular-nums" data-design-text-token="label-sm">© 2026 Amoghhhh04/Daily-Inv</div>
+        <details class="pt-5 group">
+          <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-bold text-white list-none">
+            <span>How do I add or remove sectors?</span>
+            <span class="font-mono-code text-sm text-[#5eff88] group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Click <code class="font-mono-code text-xs text-[#5eff88]">EDIT_SECTORS()</code> in the header to update <code class="font-mono-code text-xs text-[#5eff88]">sectors.json</code> in GitHub using a Fine-Grained Token stored locally in your browser.
+          </p>
+        </details>
       </div>
-    </footer>
+    </section>
 
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[var(--border-tile)] bg-[var(--bg-recess)] py-8 font-mono-code text-xs text-[var(--ink-muted)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="inline-flex items-center gap-2 text-[var(--ink-primary)]">
+        <span>Daily-</span>
+        <span class="inv-rect text-[11px] font-bold px-1.5 py-0.5">INV</span>
+        <span class="text-[var(--ink-muted)]">// BENGALURU, INDIA</span>
+      </div>
+      <div>© 2026 AMOGHHHH04/DAILY-INV</div>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDetailModal()">
+    <div class="bg-[var(--bg-tile)] border border-[#5eff88]/40 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-[var(--border-tile)] pb-4">
+        <div class="flex items-center gap-2.5 font-mono-code text-xs">
+          <span id="modalSectorTag" class="tile-tag"></span>
+          <span id="modalDateTag" class="text-[var(--ink-muted)]"></span>
+        </div>
+        <button onclick="closeDetailModal()" class="font-mono-code text-xs text-[var(--ink-muted)] hover:text-[#5eff88]">CLOSE [ESC]</button>
+      </div>
+
+      <div>
+        <div id="modalCompany" class="font-mono-code text-xs text-[#5eff88]"></div>
+        <h2 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1"></h2>
+      </div>
+
+      <p id="modalSummary" class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed"></p>
+
+      <div class="rounded-xl bg-[var(--bg-recess)] border border-[var(--border-tile)] p-4 sm:p-5 space-y-2">
+        <div class="font-mono-code text-[11px] uppercase tracking-wider text-[#5eff88]">TECHNICAL SPECIFICATIONS</div>
+        <ul id="modalSpecs" class="space-y-2 text-xs sm:text-sm text-[var(--ink-primary)]"></ul>
+      </div>
+
+      <div class="pt-2 flex items-center justify-end">
+        <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="mint-btn px-4 py-2 rounded-lg font-mono-code text-xs">
+          OPEN_SOURCE ↗
+        </a>
+      </div>
+    </div>
   </div>
 
-  <!-- DETAIL MODAL (Native Dialog) -->
-  <dialog id="detailModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modalTitle" class="bg-surface-container border border-outline rounded-lg max-w-2xl w-full p-gutter-lg text-on-surface m-auto" onclick="if(event.target===this) closeDetailModal()">
-    <header class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md mb-gutter-md">
-      <div class="flex flex-col gap-gutter-xs">
-        <div class="flex items-center gap-gutter-sm">
-          <span id="modalSectorTag" class="px-gutter-sm py-gutter-xs rounded-xs bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary-container"></span>
-          <span id="modalDateTag" class="font-label text-label-sm text-outline tabular-nums"></span>
-        </div>
-        <div id="modalCompany" class="font-label text-label-md text-secondary mt-gutter-xs"></div>
-        <h2 id="modalTitle" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md"></h2>
-      </div>
-      <button type="button" onclick="closeDetailModal()" aria-label="Close dialog" class="p-gutter-xs rounded-sm text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-      </button>
-    </header>
-
-    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
-      <p id="modalSummary" class="font-body text-body-md text-on-surface-variant leading-relaxed" data-design-text-token="body-md"></p>
-      <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-        <div class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">Specifications</div>
-        <ul id="modalSpecs" class="flex flex-col gap-gutter-xs font-label text-label-md text-on-surface"></ul>
-      </div>
-    </div>
-
-    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
-      <button type="button" onclick="closeDetailModal()" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors">
-        <span data-design-text-token="label-md">Close</span>
-      </button>
-      <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors">
-        <span data-design-text-token="label-lg">Open Source</span>
-      </a>
-    </footer>
-  </dialog>
-
   <!-- SECTOR MANAGER MODAL -->
-  <dialog id="sectorModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="sectorModalTitle" class="bg-surface-container border border-outline rounded-lg max-w-lg w-full p-gutter-lg text-on-surface m-auto" onclick="if(event.target===this) closeSectorModal()">
-    <header class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md mb-gutter-md">
-      <div class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">sectors.json</span>
-        <h3 id="sectorModalTitle" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Manage Tracked Sectors</h3>
-      </div>
-      <button type="button" onclick="closeSectorModal()" aria-label="Close dialog" class="p-gutter-xs rounded-sm text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-      </button>
-    </header>
-
-    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
-      <div class="flex gap-gutter-sm">
-        <input id="newSectorInput" type="text" placeholder="e.g. Semiconductors, Energy" class="flex-1 px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container">
-        <button type="button" onclick="addDraftSector()" class="px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors">
-          <span data-design-text-token="label-lg">Add</span>
-        </button>
+  <div id="sectorModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeSectorModal()">
+    <div class="bg-[var(--bg-tile)] border border-[#5eff88]/40 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-[var(--border-tile)] pb-3.5">
+        <div>
+          <div class="font-mono-code text-xs text-[#5eff88]">sectors.json</div>
+          <h3 class="font-display text-xl font-bold text-white">Manage Tracked Sectors</h3>
+        </div>
+        <button onclick="closeSectorModal()" class="font-mono-code text-xs text-[var(--ink-muted)] hover:text-[#5eff88]">✕</button>
       </div>
 
-      <div id="draftSectorList" class="divide-y divide-outline-variant border border-outline-variant rounded-sm bg-surface-container-lowest max-h-48 overflow-y-auto"></div>
-
-      <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
-        <label for="ghTokenInput" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">GitHub Fine-Grained Token (stored locally)</label>
-        <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface focus:outline-none focus:border-primary-container">
-        <p class="font-label text-label-sm text-outline" data-design-text-token="label-sm">
-          Requires Contents: Read &amp; write on Amoghhhh04/Daily-Inv.
-        </p>
+      <div class="flex gap-2 text-sm">
+        <input id="newSectorInput" type="text" placeholder="e.g. Semiconductors, Energy" class="flex-1 px-3.5 py-2 rounded-lg bg-[var(--bg-recess)] border border-[var(--border-tile)] text-white placeholder-[var(--ink-muted)] focus:outline-none focus:border-[#5eff88]" />
+        <button onclick="addDraftSector()" class="mint-btn px-4 py-2 rounded-lg font-mono-code text-xs">ADD</button>
       </div>
 
-      <div id="sectorStatusMsg" class="font-label text-label-sm text-primary-container"></div>
+      <div id="draftSectorList" class="divide-y divide-[var(--border-tile)] border border-[var(--border-tile)] rounded-xl max-h-48 overflow-y-auto"></div>
+
+      <div class="rounded-xl bg-[var(--bg-recess)] border border-[var(--border-tile)] p-4 space-y-2 text-xs">
+        <label class="block font-medium text-white">GitHub Fine-Grained Token (stored locally)</label>
+        <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-[var(--bg-tile)] border border-[var(--border-tile)] text-white font-mono-code" />
+        <p class="text-[11px] text-[var(--ink-muted)]">Requires <strong>Contents: Read &amp; write</strong> on <code>Amoghhhh04/Daily-Inv</code>.</p>
+      </div>
+
+      <div id="sectorStatusMsg" class="font-mono-code text-xs text-[#5eff88]"></div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[var(--border-tile)] font-mono-code text-xs">
+        <button onclick="saveSectorsToGitHub(false)" class="mint-btn px-4 py-2 rounded-lg">SAVE_GITHUB</button>
+        <button onclick="saveSectorsToGitHub(true)" class="px-4 py-2 rounded-lg border border-[var(--border-tile)] hover:border-[#5eff88] text-white transition">SAVE_AND_RUN</button>
+      </div>
     </div>
-
-    <footer class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
-      <button type="button" onclick="saveSectorsToGitHub(false)" class="px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors">
-        <span data-design-text-token="label-lg">Save to GitHub</span>
-      </button>
-      <button type="button" onclick="saveSectorsToGitHub(true)" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors">
-        <span data-design-text-token="label-md">Save &amp; Run Workflow</span>
-      </button>
-    </footer>
-  </dialog>
+  </div>
 
   <script>
     const REPO_OWNER = 'Amoghhhh04';
     const REPO_NAME = 'Daily-Inv';
+
     const DEFAULT_SECTORS = [
       { name: 'Defense', code: 'def' },
       { name: 'Manufacturing', code: 'mfg' },
@@ -525,6 +446,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { name: 'Aerospace', code: 'aer' },
       { name: 'Drones', code: 'uav' }
     ];
+
     const FALLBACK_DATA = {
       briefing_date: "December 13, 2026",
       edition_label: "Dec 13, 2026",
@@ -675,11 +597,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let latestOnly = false;
     let searchQuery = '';
 
-    function safeGetStorage(key) {
-      try { return localStorage.getItem(key) || ''; } catch (_) { return ''; }
-    }
-    function safeSetStorage(key, val) {
-      try { localStorage.setItem(key, val); } catch (_) {}
+    function moveRadar(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      el.style.backgroundImage = `radial-gradient(320px circle at ${x}px ${y}px, rgba(94, 255, 136, 0.08), transparent 70%)`;
     }
 
     async function loadData() {
@@ -695,6 +617,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
       } catch (_) {}
+
       try {
         const dRes = await fetch(`./data.json?t=${Date.now()}`);
         if (dRes.ok) {
@@ -704,6 +627,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
       } catch (_) {}
+
       renderAll();
     }
 
@@ -721,14 +645,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function renderAll() {
-      const badge = document.getElementById('liveEditionBadge');
-      if (badge) badge.textContent = briefingData.edition_label || briefingData.briefing_date;
-      const sc = document.getElementById('consoleSectorCount');
-      const sy = document.getElementById('consoleSystemCount');
-      if (sc) sc.textContent = String(sectorsConfig.length);
-      if (sy) sy.textContent = String(briefingData.items.length);
+      document.getElementById('liveEditionBadge').textContent = briefingData.edition_label || briefingData.briefing_date;
+      document.getElementById('metricSystems').textContent = briefingData.items.length;
+      document.getElementById('metricSectors').textContent = sectorsConfig.length;
+      renderDiagramNodes();
       renderSectorStrip();
       renderShowcase();
+    }
+
+    function renderDiagramNodes() {
+      const container = document.getElementById('diagramNodes');
+      if (!container) return;
+      container.innerHTML = sectorsConfig.map(s => {
+        const count = briefingData.items.filter(i => i.sector.toLowerCase() === s.name.toLowerCase()).length;
+        return `
+          <a href="#briefing" onclick="setSector('${s.name}')" class="flex items-center justify-between px-3 py-2 rounded-lg bg-[var(--bg-recess)] border border-[var(--border-tile)] hover:border-[#5eff88] transition">
+            <span class="flex items-center gap-2 text-white">
+              <span class="node-dot w-1.5 h-1.5 rounded-full bg-[#5eff88]"></span>
+              ${s.name}
+            </span>
+            <span class="text-[#5eff88]">${count}</span>
+          </a>
+        `;
+      }).join('');
     }
 
     function renderSectorStrip() {
@@ -740,20 +679,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           : briefingData.items.filter(i => i.sector.toLowerCase() === sec.toLowerCase()).length;
         return `
           <button
-            data-component-id="${isActive ? 'chip-filter-selected' : 'chip-action'}"
-            data-component-type="chip"
-            data-component-variant="${isActive ? 'filter' : 'action'}"
-            aria-pressed="${isActive}"
-            type="button"
             onclick="setSector('${sec}')"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm font-label transition-colors duration-state-change ${
+            class="px-3.5 py-1.5 rounded-lg font-mono-code text-xs transition ${
               isActive
-                ? 'bg-primary-container text-on-primary-container text-label-lg'
-                : 'bg-surface-container-low border border-outline-variant text-on-surface-variant text-label-md hover:border-outline hover:text-on-surface'
+                ? 'mint-btn'
+                : 'bg-[var(--bg-tile)] text-[var(--ink-secondary)] border border-[var(--border-tile)] hover:border-[#5eff88] hover:text-white'
             }"
           >
-            <span data-design-text-token="${isActive ? 'label-lg' : 'label-md'}">${sec}</span>
-            <span class="text-label-sm tabular-nums opacity-75" data-design-text-token="label-sm">${count}</span>
+            ${sec.toUpperCase()} <span class="opacity-75 ml-1">[${count}]</span>
           </button>
         `;
       }).join('');
@@ -764,49 +697,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const container = document.getElementById('showcaseList');
       if (!items.length) {
         container.innerHTML = `
-          <div class="col-span-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl text-center">
-            <div class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">No matching systems</div>
-            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Switch sectors or clear the search input.</p>
+          <div class="col-span-full bento-tile p-10 text-center">
+            <div class="font-display text-lg font-bold text-white">No matching systems</div>
+            <p class="text-sm text-[var(--ink-secondary)] mt-1">Switch sectors or clear the search input.</p>
           </div>
         `;
         return;
       }
+
       container.innerHTML = items.map(item => `
-        <article
-          data-component-id="card-action"
-          data-component-type="card"
-          data-component-variant="action"
-          class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container hover:border-outline transition-colors duration-state-change ease-state-change"
-        >
-          <div class="flex flex-col gap-gutter-sm">
-            <header class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="px-gutter-sm py-gutter-xs rounded-xs bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary-container" data-design-text-token="label-sm">${item.sector}</span>
-                <span class="font-label text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">${item.date} · ${item.status}</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">${item.title}</h3>
-              <p class="font-label text-label-md text-secondary" data-design-text-token="label-md">${item.company}</p>
-            </header>
-            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        <article class="bento-tile p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="tile-tag">${item.sector}</span>
+              <span class="font-mono-code text-xs text-[var(--ink-muted)]">${item.date} · ${item.status}</span>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug text-white">
+              ${item.title}
+            </h3>
+
+            <div class="font-mono-code text-xs text-[#5eff88]/80 mt-1">
+              ${item.company}
+            </div>
+
+            <p class="mt-3.5 text-sm text-[var(--ink-secondary)] leading-relaxed">
               ${item.summary}
             </p>
-            <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md">
-              <ul class="flex flex-col gap-gutter-xs font-label text-label-md text-on-surface">
+
+            <div class="mt-4 rounded-xl bg-[var(--bg-recess)] border border-[var(--border-tile)] p-4">
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--ink-primary)]">
                 ${(item.specs || []).map(spec => `
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="text-primary-container" data-design-text-token="label-md">&gt;</span>
-                    <span data-design-text-token="label-md">${spec}</span>
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono-code text-[#5eff88]">›</span>
+                    <span>${spec}</span>
                   </li>
                 `).join('')}
               </ul>
             </div>
           </div>
-          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
-            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">${item.source_title || 'Verified Source'}</span>
-            <button type="button" onclick="openDetailModal('${item.id}')" class="font-label text-label-md text-primary hover:text-primary-container transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Inspect Specs -&gt;</span>
+
+          <div class="mt-5 pt-4 border-t border-[var(--border-tile)] flex items-center justify-between font-mono-code text-xs">
+            <span class="text-[var(--ink-muted)]">${item.source_title || 'VERIFIED_SOURCE'}</span>
+            <button onclick="openDetailModal('${item.id}')" class="text-[#5eff88] hover:underline">
+              INSPECT_TILE →
             </button>
-          </footer>
+          </div>
         </article>
       `).join('');
     }
@@ -820,13 +756,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function toggleLatestOnly() {
       latestOnly = !latestOnly;
       const btn = document.getElementById('latestOnlyBtn');
-      btn.setAttribute('aria-pressed', String(latestOnly));
       if (latestOnly) {
-        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary-container', 'font-bold');
-        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        btn.classList.add('mint-btn');
+        btn.classList.remove('bg-[var(--bg-tile)]', 'text-[var(--ink-secondary)]');
       } else {
-        btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary-container', 'font-bold');
-        btn.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        btn.classList.remove('mint-btn');
+        btn.classList.add('bg-[var(--bg-tile)]', 'text-[var(--ink-secondary)]');
       }
       renderShowcase();
     }
@@ -839,46 +774,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('modalCompany').textContent = item.company;
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalSummary').textContent = item.summary;
-      document.getElementById('modalSpecs').innerHTML = (item.specs || []).map(s => `<li class="flex items-start gap-gutter-sm"><span class="text-primary-container">&gt;</span><span>${s}</span></li>`).join('');
+      document.getElementById('modalSpecs').innerHTML = (item.specs || []).map(s => `<li class="flex items-start gap-2"><span class="font-mono-code text-[#5eff88]">›</span><span>${s}</span></li>`).join('');
       const link = document.getElementById('modalSourceLink');
       link.href = item.source_url || 'https://github.com/Amoghhhh04/Daily-Inv';
-      link.querySelector('span').textContent = `${item.source_title || 'Open Source'} ↗`;
-      const dlg = document.getElementById('detailModal');
-      if (dlg.showModal) dlg.showModal();
-      else dlg.setAttribute('open', '');
+      link.textContent = `${(item.source_title || 'OPEN_SOURCE').toUpperCase()} ↗`;
+      document.getElementById('detailModal').classList.remove('hidden');
     }
-
-    function closeDetailModal() {
-      const dlg = document.getElementById('detailModal');
-      if (dlg.close) dlg.close();
-      else dlg.removeAttribute('open');
-    }
+    function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
 
     function openSectorModal() {
       draftSectors = JSON.parse(JSON.stringify(sectorsConfig));
-      document.getElementById('ghTokenInput').value = safeGetStorage('daily_inv_gh_token');
+      document.getElementById('ghTokenInput').value = localStorage.getItem('daily_inv_gh_token') || '';
       document.getElementById('sectorStatusMsg').textContent = '';
       renderDraftSectors();
-      const dlg = document.getElementById('sectorModal');
-      if (dlg.showModal) dlg.showModal();
-      else dlg.setAttribute('open', '');
+      document.getElementById('sectorModal').classList.remove('hidden');
     }
-
-    function closeSectorModal() {
-      const dlg = document.getElementById('sectorModal');
-      if (dlg.close) dlg.close();
-      else dlg.removeAttribute('open');
-    }
-
+    function closeSectorModal() { document.getElementById('sectorModal').classList.add('hidden'); }
     function renderDraftSectors() {
       document.getElementById('draftSectorList').innerHTML = draftSectors.map((s, idx) => `
-        <div class="px-gutter-md py-gutter-sm flex items-center justify-between font-label text-label-md">
-          <span class="text-on-surface">${s.name}</span>
-          <button type="button" onclick="removeDraftSector(${idx})" class="text-outline hover:text-error transition-colors">Remove</button>
+        <div class="px-4 py-2.5 flex items-center justify-between font-mono-code text-xs">
+          <span class="text-white">${s.name}</span>
+          <button onclick="removeDraftSector(${idx})" class="text-[var(--ink-muted)] hover:text-[#5eff88]">REMOVE</button>
         </div>
       `).join('');
     }
-
     function addDraftSector() {
       const inp = document.getElementById('newSectorInput');
       const name = inp.value.trim();
@@ -889,19 +808,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       inp.value = '';
     }
-
     function removeDraftSector(idx) {
       if (draftSectors.length <= 1) return;
       draftSectors.splice(idx, 1);
       renderDraftSectors();
     }
-
     async function saveSectorsToGitHub(triggerRun) {
       const token = document.getElementById('ghTokenInput').value.trim();
       const msg = document.getElementById('sectorStatusMsg');
       if (!token) { msg.textContent = 'Enter your GitHub Fine-Grained Token first.'; return; }
-      safeSetStorage('daily_inv_gh_token', token);
+      localStorage.setItem('daily_inv_gh_token', token);
       msg.textContent = 'Saving sectors.json...';
+
       const base = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
       const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
       try {
@@ -939,10 +857,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       searchQuery = e.target.value;
       renderShowcase();
     });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeSectorModal();
+      }
+    });
 
     loadData();
     setInterval(loadData, 60000);
   </script>
-
-
-</body></html>
+</body>
+</html>
