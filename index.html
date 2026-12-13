@@ -60,6 +60,16 @@
       }
     }
 
+    /* Full-screen landing viewport */
+    .full-screen-hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      background: radial-gradient(circle at 82% 24%, rgba(255, 107, 53, 0.065), transparent 46%), var(--slate-black);
+    }
+
     .inv-accent {
       color: var(--accent);
     }
@@ -77,87 +87,103 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#ff6b35] selection:text-[#0b0c0e]">
 
-  <!-- TOP NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-[#0b0c0e]/92 backdrop-blur-md border-b border-[var(--hairline)]">
-    <div class="shell-midwide h-16 flex items-center justify-between gap-4">
-      <a href="#" class="font-swiss-display text-lg font-extrabold tracking-tight text-[var(--ink-primary)]">
-        Daily-<span class="inv-accent">INV</span>
-      </a>
+  <!-- FULL-PAGE LANDING SCREEN (100dvh) -->
+  <section class="full-screen-hero">
+    <!-- Top Bar Inside Full Screen -->
+    <header class="w-full border-b border-[var(--hairline)]">
+      <div class="shell-midwide h-18 flex items-center justify-between gap-4">
+        <a href="#" class="font-swiss-display text-lg font-extrabold tracking-tight text-[var(--ink-primary)]">
+          Daily-<span class="inv-accent">INV</span>
+        </a>
 
-      <div class="flex items-center gap-6 text-xs text-[var(--ink-secondary)]">
-        <span id="liveEditionBadge" class="hidden sm:inline font-mono-clean font-mono-spec text-[var(--ink-muted)]">Dec 13, 2026</span>
-        <button
-          onclick="openSectorModal()"
-          class="font-medium text-[var(--ink-primary)] hover:text-[var(--accent)] transition"
-        >
-          Manage sectors
-        </button>
+        <div class="flex items-center gap-6 text-xs text-[var(--ink-secondary)]">
+          <span id="liveEditionBadge" class="hidden sm:inline font-mono-spec text-[var(--ink-muted)]">Dec 13, 2026</span>
+          <a href="#index" class="hover:text-[var(--ink-primary)] transition">Index</a>
+          <button
+            onclick="openSectorModal()"
+            class="font-medium text-[var(--ink-primary)] hover:text-[var(--accent)] transition"
+          >
+            Manage sectors
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="flex-1">
-
-    <!-- SWISS NEO-GROTESQUE MASTHEAD -->
-    <section class="shell-midwide pt-20 sm:pt-28 pb-16 sm:pb-20 border-b border-[var(--hairline)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+    <!-- Centerpiece Masthead Filling Full Screen -->
+    <div class="shell-midwide my-auto py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
         <div class="lg:col-span-8">
-          <div class="flex items-center gap-2.5 text-xs font-mono-spec text-[var(--accent)] mb-6">
+          <div class="flex items-center gap-2.5 text-xs font-mono-spec text-[var(--accent)] mb-7">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
-            <span>INDIA INDUSTRIAL &amp; DEEP-TECH INDEX</span>
+            <span>INDIA INDUSTRIAL &amp; DEEP-TECH BRIEFING</span>
           </div>
 
-          <h1 class="font-swiss-display text-4xl sm:text-6xl font-extrabold leading-[1.01] text-[var(--ink-primary)]">
+          <h1 class="font-swiss-display text-5xl sm:text-7xl font-extrabold leading-[0.98] text-[var(--ink-primary)]">
             What Indian engineering teams are building right now.
           </h1>
         </div>
 
-        <div class="lg:col-span-4 space-y-5">
+        <div class="lg:col-span-4 lg:border-l lg:border-[var(--hairline)] lg:pl-8 space-y-6">
           <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
             Verified technical specifications across defense hardware, rare-earth magnet plants, edge silicon, orbital rockets, and circular materials.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-1">
+          <div class="flex flex-wrap items-center gap-4">
             <a
               href="#index"
-              class="px-5 py-2.5 rounded-md bg-[var(--accent)] hover:opacity-90 text-[#0b0c0e] text-xs font-semibold transition"
+              class="px-5 py-3 rounded-md bg-[var(--accent)] hover:opacity-90 text-[#0b0c0e] text-xs font-semibold transition"
             >
-              Read index ↓
+              Read today’s index ↓
             </a>
-            <span class="text-xs font-mono-spec text-[var(--ink-muted)]">
-              <span id="metricSystems" class="text-[var(--ink-primary)]">8</span> entries · <span id="metricSectors" class="text-[var(--ink-primary)]">7</span> sectors
-            </span>
+            <button
+              onclick="openSectorModal()"
+              class="px-4 py-3 rounded-md border border-[var(--hairline-strong)] text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] transition"
+            >
+              Edit sectors
+            </button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- INDEX & FILTERS -->
-    <section id="index" class="shell-midwide py-14 sm:py-20">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
-        <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
-
-        <div class="flex items-center gap-3">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Filter company, system, spec..."
-            class="bg-[var(--slate-surface)] border border-[var(--hairline)] focus:border-[var(--accent)] rounded-md px-3.5 py-2 text-xs text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none w-56 sm:w-64 transition"
-          />
-          <button
-            id="latestOnlyBtn"
-            onclick="toggleLatestOnly()"
-            class="px-3.5 py-2 rounded-md border border-[var(--hairline)] bg-[var(--slate-surface)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
-          >
-            Latest only
-          </button>
+    <!-- Bottom Strip Inside Full Screen -->
+    <div class="w-full border-t border-[var(--hairline)]">
+      <div class="shell-midwide py-5 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-spec text-[var(--ink-muted)]">
+        <div class="flex items-center gap-6">
+          <span><strong id="metricSystems" class="text-[var(--ink-primary)]">8</strong> verified entries</span>
+          <span><strong id="metricSectors" class="text-[var(--accent)]">7</strong> tracked sectors</span>
         </div>
+        <a href="#index" class="text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition">
+          Scroll for index ↓
+        </a>
       </div>
+    </div>
+  </section>
 
-      <!-- CLEAN SWISS LEDGER LIST -->
-      <div id="showcaseList" class="border-b border-[var(--hairline)]"></div>
-    </section>
+  <!-- INDEX & FILTERS -->
+  <main id="index" class="flex-1 shell-midwide py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
+      <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm"></div>
 
+      <div class="flex items-center gap-3">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Filter company, system, spec..."
+          class="bg-[var(--slate-surface)] border border-[var(--hairline)] focus:border-[var(--accent)] rounded-md px-3.5 py-2 text-xs text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none w-56 sm:w-64 transition"
+        />
+        <button
+          id="latestOnlyBtn"
+          onclick="toggleLatestOnly()"
+          class="px-3.5 py-2 rounded-md border border-[var(--hairline)] bg-[var(--slate-surface)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition"
+        >
+          Latest only
+        </button>
+      </div>
+    </div>
+
+    <!-- CLEAN SWISS LEDGER LIST -->
+    <div id="showcaseList" class="border-b border-[var(--hairline)]"></div>
   </main>
 
   <!-- FOOTER -->
