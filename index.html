@@ -69,7 +69,7 @@
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 50% 44%, rgba(28, 56, 61, 0.72) 0%, rgba(12, 23, 25, 0.92) 55%, #070d0f 100%);
+        radial-gradient(circle at 50% 45%, rgba(24, 52, 57, 0.65) 0%, rgba(10, 20, 22, 0.92) 58%, #070d0f 100%);
       border-bottom: 1px solid var(--line-high);
       overflow: hidden;
     }
@@ -83,6 +83,22 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
       background-size: 72px 72px;
       mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 35%, transparent 100%);
+    }
+
+    .schematic-rig {
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    .rig-node {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .rig-node:hover {
+      transform: scale(1.28);
     }
 
     .ledger-row {
@@ -99,7 +115,7 @@
 <body class="min-h-screen flex flex-col selection:bg-white selection:text-[#070d0f]">
 
   <!-- FULL-PAGE LANDING SCREEN (100dvh) -->
-  <section class="full-landing">
+  <section id="heroStage" class="full-landing" onmousemove="handleRigParallax(event)" onmouseleave="resetRigParallax()">
     <div class="full-landing-grid" aria-hidden="true"></div>
 
     <!-- Top Nav Inside Full Screen -->
@@ -119,36 +135,78 @@
       </div>
     </header>
 
-    <!-- Centerpiece: High-Contrast A-Frame + Indian Deep-Tech Telemetry -->
-    <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 my-auto py-10 flex flex-col items-center text-center">
+    <!-- Centerpiece: Interactive Tech Schematic Outline + High-Contrast Headline -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 my-auto py-8 flex flex-col items-center text-center">
 
-      <!-- Crisp white angular A-frame silhouette behind centerpiece -->
-      <div class="relative w-full max-w-4xl flex flex-col items-center justify-center py-6">
-        <svg viewBox="0 0 900 420" class="w-full max-w-3xl h-auto select-none" aria-hidden="true">
-          <!-- High-contrast white angular chevron -->
-          <polygon points="450,18 765,410 620,410 450,182 280,410 135,410" fill="#ffffff" />
-          <polygon points="450,198 565,355 335,355" fill="#0d191c" />
+      <div class="relative w-full max-w-4xl flex flex-col items-center justify-center">
+        <!-- Interactive Technical Wireframe Outline (low-interference behind text, interactive nodes) -->
+        <svg id="schematicRig" viewBox="0 0 960 360" class="schematic-rig w-full max-w-4xl h-auto select-none" role="img" aria-label="Interactive hardware schematic outline">
+          <defs>
+            <linearGradient id="outlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+              <stop offset="50%" stop-color="#4df282" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14" />
+            </linearGradient>
+          </defs>
 
-          <!-- Telemetry horizontal crosshair & status beacon -->
-          <line x1="90" y1="210" x2="810" y2="210" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 6" />
-          <circle cx="450" cy="210" r="6" fill="#ff4838" />
-          <circle cx="450" cy="210" r="14" fill="#ff4838" fill-opacity="0.22" />
+          <!-- Outer technical frame & orbital trajectory arc -->
+          <rect x="80" y="28" width="800" height="304" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
+          <path d="M 120 292 Q 480 42 840 292" fill="none" stroke="url(#outlineGrad)" stroke-width="1.3" stroke-dasharray="5 5" />
+
+          <!-- Angular A-frame wire outline -->
+          <polygon points="480,44 685,314 612,314 480,136 348,314 275,314" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.4" />
+
+          <!-- Quad-arm / sensor-bus outline -->
+          <line x1="395" y1="158" x2="215" y2="96" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" />
+          <line x1="565" y1="158" x2="745" y2="96" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" />
+          <line x1="395" y1="204" x2="235" y2="262" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.3" />
+          <line x1="565" y1="204" x2="725" y2="262" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.3" />
+
+          <!-- Central silicon / fuselage wire hull -->
+          <polygon points="435,146 525,146 552,182 525,218 435,218 408,182" fill="#070d0f" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.4" />
+
+          <!-- Crosshair & red optical beacon -->
+          <line x1="150" y1="182" x2="810" y2="182" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+          <circle cx="480" cy="206" r="4.5" fill="#ff4838" />
+          <circle cx="480" cy="206" r="11" fill="#ff4838" fill-opacity="0.18" />
+
+          <!-- Interactive Node 1: Defense & Drones -->
+          <g class="rig-node" onclick="selectSchematicNode('drones')" role="button" tabindex="0" aria-label="Inspect Defense and Drones node">
+            <circle cx="215" cy="96" r="16" fill="#0c1719" stroke="#4df282" stroke-width="1.5" />
+            <circle cx="215" cy="96" r="4" fill="#4df282" />
+            <text x="215" y="70" text-anchor="middle" fill="#d3e0e2" font-size="10" font-family="IBM Plex Mono, monospace">01 // UAV &amp; DEFENSE</text>
+          </g>
+
+          <!-- Interactive Node 2: Physical AI & Silicon -->
+          <g class="rig-node" onclick="selectSchematicNode('silicon')" role="button" tabindex="0" aria-label="Inspect Silicon and Edge AI node">
+            <circle cx="745" cy="96" r="16" fill="#0c1719" stroke="#4df282" stroke-width="1.5" />
+            <circle cx="745" cy="96" r="4" fill="#4df282" />
+            <text x="745" y="70" text-anchor="middle" fill="#d3e0e2" font-size="10" font-family="IBM Plex Mono, monospace">02 // EDGE SILICON</text>
+          </g>
+
+          <!-- Interactive Node 3: Materials, Space & Circular -->
+          <g class="rig-node" onclick="selectSchematicNode('space')" role="button" tabindex="0" aria-label="Inspect Materials and Aerospace node">
+            <circle cx="725" cy="262" r="16" fill="#0c1719" stroke="#4df282" stroke-width="1.5" />
+            <circle cx="725" cy="262" r="4" fill="#4df282" />
+            <text x="725" y="292" text-anchor="middle" fill="#d3e0e2" font-size="10" font-family="IBM Plex Mono, monospace">03 // SPACE &amp; MFG</text>
+          </g>
         </svg>
 
-        <div class="mt-2 sm:-mt-8 space-y-4">
-          <div class="text-xs font-mono-spec uppercase tracking-[0.22em] text-[var(--signal-mint)]">
+        <!-- High-Contrast Foreground Copy (cleanly separated from background wire) -->
+        <div class="mt-2 sm:-mt-10 px-3">
+          <div class="text-xs font-mono-spec uppercase tracking-[0.22em] text-[var(--signal-mint)] mb-3">
             Defense · Manufacturing · Tech · Agri · Recycling · Aerospace · Drones
           </div>
 
-          <h1 class="font-wide text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.98] text-white">
+          <h1 class="font-wide text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.98] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             INDIA DEEP-TECH<br />&amp; INDUSTRIAL LEDGER
           </h1>
 
-          <p class="text-sm sm:text-lg text-[var(--ink-body)] max-w-2xl mx-auto leading-relaxed">
-            Verified domestic systems, capital outlays, payloads, and trial specs—updated continuously from Indian defense, space, silicon, and industrial dispatches.
+          <p id="schematicReadout" class="mt-4 text-sm sm:text-lg text-[var(--ink-body)] max-w-2xl mx-auto leading-relaxed">
+            Click any schematic node above or browse verified domestic systems, capital outlays, payloads, and trial specs across India.
           </p>
 
-          <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#dossiers"
               class="px-7 py-3.5 rounded bg-white hover:bg-[#e2ecee] text-[#070d0f] font-mono-spec text-xs sm:text-sm font-semibold uppercase tracking-wider transition"
@@ -157,7 +215,7 @@
             </a>
             <button
               onclick="openSectorModal()"
-              class="px-6 py-3.5 rounded border border-[var(--line-high)] bg-[#0c1719]/80 hover:border-white text-white font-mono-spec text-xs sm:text-sm uppercase tracking-wider transition"
+              class="px-6 py-3.5 rounded border border-[var(--line-high)] bg-[#0c1719]/90 hover:border-white text-white font-mono-spec text-xs sm:text-sm uppercase tracking-wider transition"
             >
               Edit Sectors
             </button>
@@ -167,7 +225,7 @@
 
     </div>
 
-    <!-- Bottom Strip Inside Full Screen: Live Sector & System Counters -->
+    <!-- Bottom Strip Inside Full Screen -->
     <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 py-5 border-t border-[var(--line-soft)] flex flex-wrap items-center justify-between gap-4 text-xs font-mono-spec text-[var(--ink-body)]">
       <div class="flex items-center gap-6">
         <span><strong id="metricSystems" class="text-white">8</strong> TRACKED SYSTEMS</span>
@@ -439,6 +497,36 @@
     let activeSector = 'All';
     let latestOnly = false;
     let searchQuery = '';
+
+    function handleRigParallax(e) {
+      const rig = document.getElementById('schematicRig');
+      const stage = document.getElementById('heroStage');
+      if (!rig || !stage) return;
+      const rect = stage.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      rig.style.transform = `translate3d(${-nx.toFixed(1)}px, ${-ny.toFixed(1)}px, 0)`;
+    }
+
+    function resetRigParallax() {
+      const rig = document.getElementById('schematicRig');
+      if (rig) rig.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+
+    function selectSchematicNode(nodeKey) {
+      const readout = document.getElementById('schematicReadout');
+      if (nodeKey === 'drones') {
+        readout.textContent = '01 // UAV & DEFENSE — IIT Kanpur ₹500 Cr Military Drone Hub, AK-203 SHER 100% indigenous rifle, and Zen VYOMRAK 40 m/s interceptor.';
+        setSector('Drones');
+      } else if (nodeKey === 'silicon') {
+        readout.textContent = '02 // EDGE SILICON & AGRI — Clean Future CF-1 camera/radar/IMU physical-AI architecture and Niqo Sense edge-AI crop robotics.';
+        setSector('Tech');
+      } else if (nodeKey === 'space') {
+        readout.textContent = '03 // SPACE & MFG — Skyroot Vikram-1 (350 kg LEO), Midwest ₹250 Cr NdFeB magnet plant, and Angirus Wricks circular bricks.';
+        setSector('Aerospace');
+      }
+      document.getElementById('dossiers').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     async function loadData() {
       try {
