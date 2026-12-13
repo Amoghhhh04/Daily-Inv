@@ -6,7 +6,7 @@
   { "name": "Recycling", "code": "rec" },
   { "name": "Aerospace", "code": "aer" },
   { "name": "Drones", "code": "uav" },
-  { "name": "Semiconduct", "code": "sem" },
+  { "name": "Semiconducter", "code": "sem" },
   { "name": "Energy", "code": "eng" },
   { "name": "Machining", "code": "mch" }
 ]
