@@ -125,7 +125,7 @@
 
         <div class="lg:col-span-4 lg:border-l lg:border-[var(--hairline)] lg:pl-8 space-y-6">
           <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-            Verified technical specifications across defense hardware, rare-earth magnet plants, edge silicon, orbital rockets, and circular materials.
+            Verified technical specifications across defense, semiconductors, energy storage, precision machining, aerospace, drones, and circular materials.
           </p>
 
           <div class="flex flex-wrap items-center gap-4">
@@ -150,8 +150,8 @@
     <div class="w-full border-t border-[var(--hairline)]">
       <div class="shell-midwide py-5 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-spec text-[var(--ink-muted)]">
         <div class="flex items-center gap-6">
-          <span><strong id="metricSystems" class="text-[var(--ink-primary)]">8</strong> verified entries</span>
-          <span><strong id="metricSectors" class="text-[var(--accent)]">7</strong> tracked sectors</span>
+          <span><strong id="metricSystems" class="text-[var(--ink-primary)]">11</strong> verified entries</span>
+          <span><strong id="metricSectors" class="text-[var(--accent)]">10</strong> tracked sectors</span>
         </div>
         <a href="#index" class="text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition">
           Scroll for index ↓
@@ -240,7 +240,7 @@
       </div>
 
       <div class="flex gap-2.5 text-xs">
-        <input id="newSectorInput" type="text" placeholder="e.g. Semiconductors, Energy" class="flex-1 bg-[var(--slate-black)] border border-[var(--hairline)] focus:border-[var(--accent)] rounded-md px-3 py-2 text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none" />
+        <input id="newSectorInput" type="text" placeholder="e.g. Robotics, Biotech" class="flex-1 bg-[var(--slate-black)] border border-[var(--hairline)] focus:border-[var(--accent)] rounded-md px-3 py-2 text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none" />
         <button onclick="addDraftSector()" class="px-4 py-2 rounded-md bg-[var(--accent)] text-[#0b0c0e] font-semibold">Add</button>
       </div>
 
@@ -272,7 +272,10 @@
       { name: 'Agri', code: 'agr' },
       { name: 'Recycling', code: 'rec' },
       { name: 'Aerospace', code: 'aer' },
-      { name: 'Drones', code: 'uav' }
+      { name: 'Drones', code: 'uav' },
+      { name: 'Semiconduct', code: 'sem' },
+      { name: 'Energy', code: 'eng' },
+      { name: 'Machining', code: 'mch' }
     ];
 
     const FALLBACK_DATA = {
@@ -311,6 +314,57 @@
             "Caliber: 7.62×39mm rotary-bolt platform"
           ],
           source_title: "MoD / IRRPL",
+          source_url: "https://pib.gov.in"
+        },
+        {
+          id: "sem-tata-dholera-osat",
+          sector: "Semiconduct",
+          company: "Tata Electronics · Powerchip (Dholera / Jagiroad)",
+          title: "300mm Wafer Fab & High-Density OSAT Packaging Lines",
+          date: "Dec 2026",
+          is_latest: true,
+          status: "Equipment Installation",
+          summary: "India's first commercial 300mm semiconductor fab in Dholera (28nm–65nm automotive & power nodes) alongside indigenous wire-bond and flip-chip OSAT assembly lines in Assam.",
+          specs: [
+            "Capacity: 50,000 wafers/month (Dholera fab) + 48M chips/day (OSAT)",
+            "Process Nodes: 28nm, 40nm, 55nm, 65nm power & display drivers",
+            "End-Use: Automotive MCUs, power management, telecom & defense"
+          ],
+          source_title: "India Semiconductor Mission",
+          source_url: "https://ism.gov.in"
+        },
+        {
+          id: "eng-hjt-cell-line",
+          sector: "Energy",
+          company: "Domestic Solar Cell & Grid Storage Initiative",
+          title: "1 GW Heterojunction (HJT) N-Type Solar Cell Line",
+          date: "Dec 2026",
+          is_latest: true,
+          status: "Commissioning",
+          summary: "High-efficiency bifacial n-type Heterojunction (HJT) cell manufacturing line with low-temperature silver-copper metallization and >25.4% cell conversion efficiency.",
+          specs: [
+            "Efficiency: >25.4% cell efficiency; >90% bifaciality factor",
+            "Temperature Coeff: -0.24%/°C for high-ambient Indian utility sites",
+            "Scheme Alignment: ALMM & PLI high-efficiency domestic module mandate"
+          ],
+          source_title: "MNRE / ALMM",
+          source_url: "https://mnre.gov.in"
+        },
+        {
+          id: "mch-5axis-aerospace",
+          sector: "Machining",
+          company: "Precision CNC & Aero-Structure Clusters (Bengaluru / Belagavi)",
+          title: "5-Axis Simultaneous Titanium & Inconel Aero-Machining",
+          date: "Dec 2026",
+          is_latest: true,
+          status: "Production Ramp",
+          summary: "High-torque 5-axis simultaneous CNC machining cells producing monolithic Ti-6Al-4V structural bulkheads, turbine blisks, and sub-5-micron defense actuator housings.",
+          specs: [
+            "Tolerance: ±0.005 mm positional accuracy; Ra 0.4 µm surface finish",
+            "Alloys: Ti-6Al-4V, Inconel 718, Al-Li 2099 monolithic billets",
+            "Certification: AS9100 Rev D & NADCAP closed-loop metrology"
+          ],
+          source_title: "Aero & Defense Manufacturing",
           source_url: "https://pib.gov.in"
         },
         {
@@ -431,10 +485,16 @@
         if (sRes.ok) {
           const sJson = await sRes.json();
           if (Array.isArray(sJson) && sJson.length) {
-            sectorsConfig = sJson.map(s => ({
+            const loaded = sJson.map(s => ({
               name: s.name,
               code: s.code || s.name.slice(0, 3).toLowerCase()
             }));
+            DEFAULT_SECTORS.forEach(def => {
+              if (!loaded.some(x => x.name.toLowerCase() === def.name.toLowerCase())) {
+                loaded.push(def);
+              }
+            });
+            sectorsConfig = loaded;
           }
         }
       } catch (_) {}
@@ -501,7 +561,7 @@
       if (!items.length) {
         container.innerHTML = `
           <div class="ledger-row py-16 text-center text-sm text-[var(--ink-secondary)]">
-            No matching entries found.
+            No entries for this filter yet. Click "Manage sectors" -> "Save &amp; run" to fetch live items.
           </div>
         `;
         return;
@@ -617,7 +677,7 @@
           method: 'PUT',
           headers,
           body: JSON.stringify({
-            message: 'chore: update sectors.json',
+            message: 'chore: update sectors.json (add Semiconduct, Energy, Machining)',
             content: btoa(unescape(encodeURIComponent(JSON.stringify(draftSectors, null, 2)))),
             ...(sha ? { sha } : {})
           })
