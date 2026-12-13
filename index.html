@@ -42,31 +42,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .surface-card {
+    .boxed-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      border-radius: 16px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .surface-card:hover {
+    .boxed-card:hover {
       border-color: var(--border-strong);
       background-color: var(--bg-elevated);
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 45s linear infinite;
-    }
-
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      transform: translateY(-2px);
     }
 
     details summary::-webkit-details-marker {
@@ -74,279 +60,199 @@
     }
   </style>
 </head>
-<body class="min-h-screen w-full flex flex-col selection:bg-[#3b76f6] selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-[#3b76f6] selection:text-white">
 
-  <!-- NAVIGATION HEADER -->
-  <header class="sticky top-0 z-40 w-full bg-[#060911]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
-    <div class="w-full px-6 sm:px-10 lg:px-16 h-18 py-4 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-10">
-        <a href="#" class="font-display text-lg font-bold tracking-tight text-[var(--ink-primary)] flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-xs bg-[var(--accent-blue)] inline-block"></span>
-          <span>Daily-Inv</span>
-        </a>
+  <!-- CENTERED TOP BAR -->
+  <header class="sticky top-0 z-40 bg-[#060911]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-4 flex items-center justify-between gap-4">
+      <a href="#" class="font-display text-lg font-bold tracking-tight text-[var(--ink-primary)] flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-xs bg-[var(--accent-blue)] inline-block"></span>
+        <span>Daily-Inv</span>
+      </a>
 
-        <nav class="hidden md:flex items-center gap-8 text-sm text-[var(--ink-secondary)]">
-          <a href="#briefing" class="hover:text-[var(--ink-primary)] transition">Briefing</a>
-          <a href="#pillars" class="hover:text-[var(--ink-primary)] transition">Pillars</a>
-          <a href="#index-strip" class="hover:text-[var(--ink-primary)] transition">Index</a>
-          <a href="#notes" class="hover:text-[var(--ink-primary)] transition">Architecture</a>
-        </nav>
-      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[var(--ink-secondary)]">
+        <a href="#briefing" class="hover:text-[var(--ink-primary)] transition">Briefing</a>
+        <a href="#pillars" class="hover:text-[var(--ink-primary)] transition">Sectors</a>
+        <a href="#notes" class="hover:text-[var(--ink-primary)] transition">Workflow</a>
+      </nav>
 
-      <div class="flex items-center gap-4">
-        <span id="headerClock" class="hidden lg:inline text-xs text-[var(--ink-muted)] tabular-nums">--:-- IST</span>
-        <button
-          onclick="openSectorModal()"
-          class="px-4 py-2 rounded-lg bg-[var(--accent-blue)] hover:bg-[#2f67e0] text-white text-xs sm:text-sm font-medium transition"
-        >
-          Manage Sectors
-        </button>
-      </div>
+      <button
+        onclick="openSectorModal()"
+        class="px-4 py-2 rounded-lg bg-[var(--accent-blue)] hover:bg-[#2f67e0] text-white text-xs sm:text-sm font-medium transition"
+      >
+        Manage Sectors
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 w-full">
+  <main class="flex-1">
 
-    <!-- HERO SECTION (Quantango high-conviction layout) -->
-    <section class="w-full px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-[var(--border-subtle)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-        <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--accent-blue-light)] mb-6">
-            <span>Indian Industrial &amp; Deep-Tech Intelligence</span>
-            <span class="text-[var(--ink-muted)]">·</span>
-            <span id="liveEditionBadge" class="text-[var(--ink-secondary)]">Dec 13, 2026</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05] text-[var(--ink-primary)]">
-            Tracking India’s next generation of hardware and engineering.
-          </h1>
+    <!-- CENTERED HERO + LANDING IMAGE BOX -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-14">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--accent-blue-light)] mb-5">
+          <span>Indian Deep-Tech &amp; Industrial Briefing</span>
+          <span class="text-[var(--ink-muted)]">·</span>
+          <span id="liveEditionBadge" class="text-[var(--ink-secondary)]">Dec 13, 2026</span>
         </div>
 
-        <div class="lg:col-span-4 space-y-6 lg:pb-1">
-          <p class="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
-            Daily operational milestones, technical specifications, and industrial deployments across defense, manufacturing, silicon, aerospace, and autonomous systems.
-          </p>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-[var(--ink-primary)]">
+          Tracking India’s next generation of hardware and engineering.
+        </h1>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <a
-              href="#briefing"
-              class="px-5 py-2.5 rounded-lg bg-[var(--accent-blue)] hover:bg-[#2f67e0] text-white text-sm font-medium transition"
-            >
-              Explore Briefing
-            </a>
-            <a
-              href="#pillars"
-              class="px-5 py-2.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm font-medium text-[var(--ink-primary)] transition"
-            >
-              Sector Pillars
-            </a>
-          </div>
-        </div>
-      </div>
+        <p class="mt-5 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-2xl mx-auto">
+          Verified milestones, industrial deployments, and technical specs across defense, manufacturing, silicon, aerospace, and autonomous systems.
+        </p>
 
-      <!-- Key Metrics Bar -->
-      <div class="mt-14 pt-8 border-t border-[var(--border-subtle)] grid grid-cols-2 sm:grid-cols-4 gap-6">
-        <div>
-          <div id="metricSystems" class="font-display text-2xl sm:text-3xl font-bold tabular-nums text-[var(--ink-primary)]">8</div>
-          <div class="text-xs text-[var(--ink-muted)] mt-1">Tracked Systems</div>
-        </div>
-        <div>
-          <div id="metricSectors" class="font-display text-2xl sm:text-3xl font-bold tabular-nums text-[var(--ink-primary)]">7</div>
-          <div class="text-xs text-[var(--ink-muted)] mt-1">Core Sectors</div>
-        </div>
-        <div>
-          <div class="font-display text-2xl sm:text-3xl font-bold tabular-nums text-[var(--ink-primary)]">100%</div>
-          <div class="text-xs text-[var(--ink-muted)] mt-1">Verified Specifications</div>
-        </div>
-        <div>
-          <div class="font-display text-2xl sm:text-3xl font-bold tabular-nums text-[var(--accent-blue-light)]">Daily</div>
-          <div class="text-xs text-[var(--ink-muted)] mt-1">Automated Data Sync</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- THESIS / MISSION BLOCK (Quantango editorial statement) -->
-    <section class="w-full px-6 sm:px-10 lg:px-16 py-16 sm:py-20 border-b border-[var(--border-subtle)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)]">Thesis</div>
-          <div class="text-sm text-[var(--ink-muted)] mt-1">Bengaluru &amp; Pan-India Coverage</div>
-        </div>
-        <div class="lg:col-span-8">
-          <p class="font-display text-2xl sm:text-3xl xl:text-4xl font-semibold leading-[1.25] text-[var(--ink-primary)]">
-            “We focus on tangible engineering breakthroughs—indigenous defense platforms, rare-earth magnet foundries, edge AI silicon, and orbital launch systems—stripping away noise in favor of hard specs.”
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CORE PILLARS (Quantango 4-card bento layout) -->
-    <section id="pillars" class="w-full px-6 sm:px-10 lg:px-16 py-16 sm:py-20 border-b border-[var(--border-subtle)]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)] mb-2">Coverage</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold">Core Industrial Pillars</h2>
-        </div>
-        <button onclick="openSectorModal()" class="text-sm font-medium text-[var(--accent-blue-light)] hover:underline self-start sm:self-auto">
-          Configure tracked sectors →
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-        <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-3">01 · Defense &amp; UAV</div>
-            <h3 class="font-display text-xl font-bold mb-2.5">Indigenous Platforms</h3>
-            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              National drone technology hubs, counter-UAS interceptors, and 100% indigenous small-arms manufacturing milestones.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--ink-muted)]">
-            Trials, outlays &amp; deployments
-          </div>
-        </div>
-
-        <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-3">02 · Manufacturing</div>
-            <h3 class="font-display text-xl font-bold mb-2.5">Critical Materials</h3>
-            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Sintered NdFeB rare-earth permanent magnet plants, domestic mineral refining, and high-capex industrial facilities.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--ink-muted)]">
-            Capacity, capex &amp; feedstock
-          </div>
-        </div>
-
-        <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-3">03 · Tech &amp; Silicon</div>
-            <h3 class="font-display text-xl font-bold mb-2.5">Physical AI Compute</h3>
-            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Edge AI processor architectures fusing camera, radar, and IMU sensor streams for deterministic autonomy.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--ink-muted)]">
-            Architecture &amp; silicon stages
-          </div>
-        </div>
-
-        <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-3">04 · Space, Agri &amp; Circular</div>
-            <h3 class="font-display text-xl font-bold mb-2.5">Applied Engineering</h3>
-            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Private small-lift orbital launch vehicles, edge-vision precision agricultural robotics, and circular construction materials.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--ink-muted)]">
-            Commercial &amp; orbital rollouts
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACTIVE BRIEFING & SYSTEM SPECIFICATIONS -->
-    <section id="briefing" class="w-full px-6 sm:px-10 lg:px-16 py-16 sm:py-20 border-b border-[var(--border-subtle)]">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)] mb-2">Intelligence Feed</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold">Tracked Systems</h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search company, city, or specification..."
-            class="px-4 py-2 text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-blue)] w-64 sm:w-80"
-          />
-          <button
-            id="latestOnlyBtn"
-            onclick="toggleLatestOnly()"
-            class="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] transition"
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#briefing"
+            class="px-5 py-2.5 rounded-lg bg-[var(--accent-blue)] hover:bg-[#2f67e0] text-white text-sm font-medium transition"
           >
-            Latest Cycle Only
+            Explore Systems
+          </a>
+          <button
+            onclick="openSectorModal()"
+            class="px-5 py-2.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm font-medium text-[var(--ink-primary)] transition"
+          >
+            Edit Sectors
           </button>
         </div>
       </div>
 
-      <!-- Sector Filter Pills -->
-      <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-2 mb-8"></div>
-
-      <!-- Widescreen 2-Column Dossier Grid -->
-      <div id="showcaseList" class="grid grid-cols-1 xl:grid-cols-2 gap-6"></div>
-    </section>
-
-    <!-- ROLLING INDEX STRIP -->
-    <section id="index-strip" class="w-full py-14 sm:py-16 border-b border-[var(--border-subtle)] bg-[#080c16] overflow-hidden">
-      <div class="w-full px-6 sm:px-10 lg:px-16 mb-6 flex items-center justify-between">
-        <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)]">Directory</div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Active Watchlist Index</h2>
+      <!-- CENTERED ROUNDED LANDING VISUAL FRAME -->
+      <div class="mt-12 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 sm:p-3 shadow-2xl">
+        <div class="relative rounded-xl overflow-hidden bg-[var(--bg-ground)] border border-[var(--border-subtle)] aspect-[16/9] sm:aspect-[21/9] flex items-center justify-center">
+          <img
+            id="heroImage"
+            src="./hero.jpg"
+            alt="Indian deep-tech and industrial systems showcase"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('heroFallback').classList.remove('hidden');"
+          />
+          <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_top,rgba(59,118,246,0.18),transparent_65%)]">
+            <div class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-blue-light)] mb-2">
+              Daily-Inv · Bengaluru &amp; Pan-India
+            </div>
+            <div class="font-display text-2xl sm:text-4xl font-bold text-[var(--ink-primary)] max-w-xl">
+              Defense, Rare-Earth Magnets, Edge Silicon &amp; Orbital Systems
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--ink-secondary)] mt-2.5 max-w-md">
+              Add a <code class="text-[var(--ink-primary)]">hero.jpg</code> file to the repository root to display your own landing image here.
+            </p>
+          </div>
         </div>
-        <span class="text-xs text-[var(--ink-muted)] hidden sm:inline">Hover to pause · Click any entry for full dossier</span>
-      </div>
-
-      <div class="marquee-wrapper w-full">
-        <div id="archiveTrack" class="marquee-track gap-4 px-6 sm:px-10 lg:px-16"></div>
       </div>
     </section>
 
-    <!-- ARCHITECTURE & FAQ -->
-    <section id="notes" class="w-full px-6 sm:px-10 lg:px-16 py-16 sm:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)] mb-2">Documentation</div>
-          <h2 class="font-display text-3xl font-bold">System Architecture</h2>
-          <p class="text-sm text-[var(--ink-secondary)] mt-3 leading-relaxed">
-            Built as a zero-backend static web application backed by structured JSON datasets and automated GitHub workflows.
+    <!-- CENTERED ROUNDED SECTOR PILLARS -->
+    <section id="pillars" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)] mb-2">Coverage</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Core Engineering Sectors</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="boxed-card p-6">
+          <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-2">Defense &amp; UAV</div>
+          <h3 class="font-display text-lg font-bold mb-2">Indigenous Platforms</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Military drone hubs, counter-UAS interceptors, and domestic small-arms milestones.
           </p>
         </div>
 
-        <div class="lg:col-span-8 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
-          <details class="py-5 group" open>
-            <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-semibold list-none">
-              <span>How does the briefing stay updated?</span>
-              <span class="text-sm text-[var(--accent-blue-light)] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
-              The frontend automatically polls <code class="text-[var(--ink-primary)]">data.json</code> every 60 seconds and loads sector definitions from <code class="text-[var(--ink-primary)]">sectors.json</code>, reflecting new repository commits immediately without manual rebuilds.
-            </p>
-          </details>
-
-          <details class="py-5 group">
-            <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-semibold list-none">
-              <span>How do I add or remove tracked sectors?</span>
-              <span class="text-sm text-[var(--accent-blue-light)] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Click <strong>Manage Sectors</strong> in the top navigation bar to add or remove categories and commit directly to <code class="text-[var(--ink-primary)]">sectors.json</code> using a fine-grained GitHub token stored locally in your browser.
-            </p>
-          </details>
+        <div class="boxed-card p-6">
+          <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-2">Manufacturing</div>
+          <h3 class="font-display text-lg font-bold mb-2">Critical Materials</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Sintered rare-earth magnet plants, mineral refining, and industrial capex scale-ups.
+          </p>
         </div>
+
+        <div class="boxed-card p-6">
+          <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-2">Tech &amp; Silicon</div>
+          <h3 class="font-display text-lg font-bold mb-2">Physical AI Compute</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Edge AI processor architectures fusing camera, radar, and IMU sensor streams.
+          </p>
+        </div>
+
+        <div class="boxed-card p-6">
+          <div class="text-xs font-medium text-[var(--accent-blue-light)] mb-2">Space, Agri &amp; Circular</div>
+          <h3 class="font-display text-lg font-bold mb-2">Applied Systems</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Orbital small-lift launch vehicles, precision agri robotics, and circular materials.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTERED BRIEFING & SYSTEM CARDS -->
+    <section id="briefing" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue-light)] mb-1">Briefing</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Tracked Systems</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search system or spec..."
+            class="px-3.5 py-2 text-xs sm:text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-blue)] w-52 sm:w-64"
+          />
+          <button
+            id="latestOnlyBtn"
+            onclick="toggleLatestOnly()"
+            class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] transition"
+          >
+            Latest Only
+          </button>
+        </div>
+      </div>
+
+      <div id="sectorFilterStrip" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+      <div id="showcaseList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- CENTERED WORKFLOW NOTES -->
+    <section id="notes" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
+      <div class="boxed-card p-6 sm:p-8 divide-y divide-[var(--border-subtle)]">
+        <details class="pb-5 group" open>
+          <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-semibold list-none">
+            <span>How are updates loaded on the page?</span>
+            <span class="text-sm text-[var(--accent-blue-light)] group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
+            The page fetches <code class="text-[var(--ink-primary)]">data.json</code> and <code class="text-[var(--ink-primary)]">sectors.json</code> directly from your repository and refreshes automatically every 60 seconds.
+          </p>
+        </details>
+
+        <details class="pt-5 group">
+          <summary class="flex items-center justify-between cursor-pointer font-display text-base sm:text-lg font-semibold list-none">
+            <span>How do I add or remove sectors?</span>
+            <span class="text-sm text-[var(--accent-blue-light)] group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Click <strong>Manage Sectors</strong> in the top bar to update <code class="text-[var(--ink-primary)]">sectors.json</code> in GitHub or trigger your workflow directly.
+          </p>
+        </details>
       </div>
     </section>
 
   </main>
 
-  <!-- INSTITUTIONAL FOOTER (Quantango style) -->
-  <footer class="w-full border-t border-[var(--border-subtle)] bg-[#05070e] py-10 text-xs text-[var(--ink-secondary)]">
-    <div class="w-full px-6 sm:px-10 lg:px-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="w-2 h-2 rounded-xs bg-[var(--accent-blue)] inline-block"></span>
-        <span class="font-display font-semibold text-[var(--ink-primary)]">Daily-Inv</span>
-        <span class="text-[var(--ink-muted)]">·</span>
-        <span class="text-[var(--ink-muted)]">Bengaluru, Karnataka, India</span>
-      </div>
-      <div class="text-[var(--ink-muted)] tabular-nums">
-        © 2026 Daily-Inv · Amoghhhh04/Daily-Inv
-      </div>
+  <!-- CENTERED FOOTER -->
+  <footer class="border-t border-[var(--border-subtle)] bg-[#05070e] py-8 text-xs text-[var(--ink-muted)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-[var(--ink-secondary)] font-medium">Daily-Inv · Bengaluru, India</div>
+      <div class="tabular-nums">© 2026 Amoghhhh04/Daily-Inv</div>
     </div>
   </footer>
 
-  <!-- DETAIL INSPECTION MODAL -->
+  <!-- DETAIL MODAL -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDetailModal()">
     <div class="bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-5">
       <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
@@ -354,7 +260,7 @@
           <span id="modalSectorTag" class="px-2.5 py-1 rounded-md bg-[var(--bg-elevated)] text-[var(--accent-blue-light)] font-medium"></span>
           <span id="modalDateTag" class="text-[var(--ink-muted)]"></span>
         </div>
-        <button onclick="closeDetailModal()" class="text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] px-2 py-1">Close ✕</button>
+        <button onclick="closeDetailModal()" class="text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">Close ✕</button>
       </div>
 
       <div>
@@ -364,14 +270,14 @@
 
       <p id="modalSummary" class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed"></p>
 
-      <div class="rounded-xl bg-[var(--bg-ground)] border border-[var(--border-subtle)] p-4 sm:p-5 space-y-2.5">
-        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Technical Specifications</div>
+      <div class="rounded-xl bg-[var(--bg-ground)] border border-[var(--border-subtle)] p-4 sm:p-5 space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Specifications</div>
         <ul id="modalSpecs" class="space-y-2 text-xs sm:text-sm text-[var(--ink-primary)]"></ul>
       </div>
 
       <div class="pt-2 flex items-center justify-end">
         <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[var(--accent-blue)] hover:bg-[#2f67e0] text-white text-xs font-medium transition">
-          Open Primary Source ↗
+          Open Source ↗
         </a>
       </div>
     </div>
@@ -396,9 +302,9 @@
       <div id="draftSectorList" class="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-xl max-h-48 overflow-y-auto"></div>
 
       <div class="rounded-xl bg-[var(--bg-ground)] border border-[var(--border-subtle)] p-4 space-y-2 text-xs">
-        <label class="block font-medium text-[var(--ink-primary)]">GitHub Fine-Grained Token (stored locally in browser)</label>
+        <label class="block font-medium text-[var(--ink-primary)]">GitHub Fine-Grained Token (stored locally)</label>
         <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--ink-primary)]" />
-        <p class="text-[11px] text-[var(--ink-muted)]">Requires <strong>Contents: Read &amp; write</strong> permission on <code>Amoghhhh04/Daily-Inv</code>.</p>
+        <p class="text-[11px] text-[var(--ink-muted)]">Requires <strong>Contents: Read &amp; write</strong> on <code>Amoghhhh04/Daily-Inv</code>.</p>
       </div>
 
       <div id="sectorStatusMsg" class="text-xs font-medium text-[var(--accent-blue-light)]"></div>
@@ -574,19 +480,6 @@
     let latestOnly = false;
     let searchQuery = '';
 
-    function updateISTClock() {
-      const ist = new Date().toLocaleTimeString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
-      const el = document.getElementById('headerClock');
-      if (el) el.textContent = `${ist.toUpperCase()} IST`;
-    }
-    updateISTClock();
-    setInterval(updateISTClock, 15000);
-
     async function loadData() {
       try {
         const sRes = await fetch(`./sectors.json?t=${Date.now()}`);
@@ -629,12 +522,8 @@
 
     function renderAll() {
       document.getElementById('liveEditionBadge').textContent = briefingData.edition_label || briefingData.briefing_date;
-      document.getElementById('metricSystems').textContent = briefingData.items.length;
-      document.getElementById('metricSectors').textContent = sectorsConfig.length;
-
       renderSectorStrip();
       renderShowcase();
-      renderArchiveStrip();
     }
 
     function renderSectorStrip() {
@@ -664,47 +553,41 @@
       const container = document.getElementById('showcaseList');
       if (!items.length) {
         container.innerHTML = `
-          <div class="col-span-full surface-card p-12 text-center">
+          <div class="col-span-full boxed-card p-10 text-center">
             <div class="font-display text-lg font-bold">No matching systems</div>
-            <p class="text-sm text-[var(--ink-secondary)] mt-1">Adjust your sector selection or clear the search query.</p>
+            <p class="text-sm text-[var(--ink-secondary)] mt-1">Switch sectors or clear the search input.</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = items.map(item => `
-        <article class="surface-card p-6 sm:p-7 flex flex-col justify-between">
+        <article class="boxed-card p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 text-xs mb-4">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-[var(--bg-ground)] border border-[var(--border-subtle)] font-medium text-[var(--accent-blue-light)]">
-                  ${item.sector}
-                </span>
-                <span class="text-[var(--ink-muted)]">${item.date}</span>
-              </div>
-              <span class="text-[var(--ink-secondary)] font-medium">${item.status}</span>
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-ground)] border border-[var(--border-subtle)] font-medium text-[var(--accent-blue-light)]">
+                ${item.sector}
+              </span>
+              <span class="text-[var(--ink-muted)]">${item.date} · ${item.status}</span>
             </div>
 
             <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug text-[var(--ink-primary)]">
               ${item.title}
             </h3>
 
-            <div class="text-xs font-medium text-[var(--ink-muted)] mt-1.5">
+            <div class="text-xs text-[var(--ink-muted)] mt-1">
               ${item.company}
             </div>
 
-            <p class="mt-4 text-sm text-[var(--ink-secondary)] leading-relaxed">
+            <p class="mt-3.5 text-sm text-[var(--ink-secondary)] leading-relaxed">
               ${item.summary}
             </p>
 
-            <div class="mt-5 rounded-xl bg-[var(--bg-ground)] border border-[var(--border-subtle)] p-4">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)] mb-2.5">
-                Key Specifications
-              </div>
-              <ul class="space-y-2 text-xs sm:text-sm text-[var(--ink-primary)]">
+            <div class="mt-4 rounded-xl bg-[var(--bg-ground)] border border-[var(--border-subtle)] p-4">
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--ink-primary)]">
                 ${(item.specs || []).map(spec => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[var(--accent-blue-light)] font-bold">•</span>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[var(--accent-blue-light)]">•</span>
                     <span>${spec}</span>
                   </li>
                 `).join('')}
@@ -712,37 +595,13 @@
             </div>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+          <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
             <span class="text-[var(--ink-muted)]">${item.source_title || 'Verified Source'}</span>
             <button onclick="openDetailModal('${item.id}')" class="font-medium text-[var(--accent-blue-light)] hover:underline">
-              Inspect Dossier →
+              Details →
             </button>
           </div>
         </article>
-      `).join('');
-    }
-
-    function renderArchiveStrip() {
-      const baseItems = briefingData.items;
-      const looped = [...baseItems, ...baseItems];
-      document.getElementById('archiveTrack').innerHTML = looped.map(item => `
-        <button
-          onclick="openDetailModal('${item.id}')"
-          class="w-80 shrink-0 surface-card p-5 text-left flex flex-col justify-between"
-        >
-          <div>
-            <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-medium text-[var(--accent-blue-light)]">${item.sector}</span>
-              <span class="text-[var(--ink-muted)]">${item.date}</span>
-            </div>
-            <div class="font-display text-base font-bold leading-snug line-clamp-2 text-[var(--ink-primary)]">${item.title}</div>
-            <div class="text-xs text-[var(--ink-secondary)] mt-1.5 line-clamp-1">${item.company}</div>
-          </div>
-          <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--ink-muted)]">
-            <span>${item.status}</span>
-            <span class="text-[var(--accent-blue-light)]">View →</span>
-          </div>
-        </button>
       `).join('');
     }
 
@@ -776,7 +635,7 @@
       document.getElementById('modalSpecs').innerHTML = (item.specs || []).map(s => `<li class="flex items-start gap-2"><span class="text-[var(--accent-blue-light)]">•</span><span>${s}</span></li>`).join('');
       const link = document.getElementById('modalSourceLink');
       link.href = item.source_url || 'https://github.com/Amoghhhh04/Daily-Inv';
-      link.textContent = `${item.source_title || 'Open Primary Source'} ↗`;
+      link.textContent = `${item.source_title || 'Open Source'} ↗`;
       document.getElementById('detailModal').classList.remove('hidden');
     }
     function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
